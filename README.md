@@ -11,10 +11,13 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 - **Track what you've watched:** each title can be *Not seen*, *✓ Seen* (the card turns dark, with a "WATCHED" stamp), or *🙈 No spoilers*.
 - **Spoiler protection:** a 🙈 title blurs its own plot, later titles that share its characters, and related characters and events. Tap a blur to reveal it. Settings has a switch to hide spoilers for *everything* you haven't seen.
 - **"Mark everything before this as seen"** to catch up fast.
+- **Connections graph:** an interactive map of characters or titles, linked by what they share.
+- **Doomsday prep:** readiness score, day-by-day watch plan, swipeable recap, universe map, Infinity Stones trail, recap videos and badges.
+- **Trivia** on each title, unlocked once you mark it seen.
 - **Saved locally:** choices are kept in your browser's localStorage. Export/import a JSON backup from Settings (⋯).
 
-## Pictures
-No official images are bundled. Each title and character gets a generated card in its place. To use your own pictures, add an `image: "https://…"` field to any entry in `data/*.js`, and the site shows it automatically.
+## Pictures & videos
+Titles get generated scene art and characters get generic power icons (original artwork, no official images). To use your own pictures, add an `image: "https://…"` field to any entry in `data/*.js`. Add recap videos for everyone in `data/videos.js`.
 
 ## Editing data
 - `data/titles-mcu.js`, `data/titles-xmen.js`: movies and shows (`chars` lists character ids).

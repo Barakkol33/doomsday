@@ -23,6 +23,8 @@
       <a href="#/titles" data-tab="titles">Movies &amp; Shows</a>
       <a href="#/characters" data-tab="characters">Characters</a>
       <a href="#/events" data-tab="events">Events</a>
+      <a href="#/graph" data-tab="graph">Connections</a>
+      <a href="#/prep" data-tab="prep">Doomsday prep</a>
     </nav>
   </header>
   <div class="toolbar" id="toolbar">
@@ -37,6 +39,12 @@
           <button data-order="release">Release order</button>
           <button data-order="chrono">Timeline</button>
         </div>
+        <div class="seg small" id="layoutSeg">
+          <button data-layout="list" aria-label="List view">List</button>
+          <button data-layout="grid" aria-label="Grid view">Grid</button>
+        </div>
+      </div>
+      <div class="toolbar-row">
         <input type="search" id="search" placeholder="Search…" autocomplete="off">
       </div>
       <div class="progress" id="progress"></div>
@@ -74,6 +82,11 @@
   <script src="data/titles-xmen.js"></script>
   <script src="data/characters.js"></script>
   <script src="data/events.js"></script>
+  <script src="data/extras.js"></script>
+  <script src="data/videos.js"></script>
+  <script src="art.js"></script>
+  <script src="features.js"></script>
+  <script src="graph.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
