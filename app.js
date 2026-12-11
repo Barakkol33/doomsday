@@ -299,7 +299,16 @@
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
     if (key !== lastRoute) { window.scrollTo(0, isList ? (scrollMemo[key] || 0) : 0); lastRoute = key; }
   }
-  window.addEventListener("hashchange", () => { render(); });
+  // Visitor stats: count each in-site page (hash route) as its own path in GoatCounter
+  let lastTracked = "";
+  function track() {
+    const gc = window.goatcounter; if (!gc || typeof gc.count !== "function") return;
+    const route = (location.hash || "#/titles").replace(/^#\/?/, "") || "titles";
+    if (route === lastTracked) return; lastTracked = route;
+    try { gc.count({ path: location.pathname.replace(/\/$/, "") + "/" + route, title: document.title }); } catch (e) { /* stats unavailable */ }
+  }
+  document.getElementById("gc-script")?.addEventListener("load", track);
+  window.addEventListener("hashchange", () => { render(); track(); });
   window.addEventListener("scroll", () => { const { kind, id } = route(); if (!id) scrollMemo[kind + "/"] = window.scrollY; }, { passive: true });
 
   // ── Events ─────────────────────────────────────────────────
