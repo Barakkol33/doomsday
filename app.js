@@ -199,6 +199,7 @@
       ${Features.videos(DD, id) ? `<section><h2>Recap videos</h2>${Features.videos(DD, id)}</section>` : ""}
       ${chars.length ? `<section><h2>Characters</h2><div class="chips">${chars.map(charChip).join("")}</div></section>` : ""}
       ${evs.length ? `<section><h2>Events</h2><div class="ev-list">${evs.map(eventMini).join("")}</div></section>` : ""}
+      ${Conn.forTitle(DD, id)}
       <nav class="pager">${prev ? `<a href="#/title/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#/title/${next.id}">${esc(next.title)} →</a>` : "<span></span>"}</nav>
     </article>`;
   }
@@ -237,6 +238,7 @@
       <section><h2>Story so far</h2>${spoilBlock("cbio-" + id, reason, `<p class="status-line"><b>Status:</b> ${esc(c.status)}</p><p>${esc(c.bio)}</p>`)}</section>
       <section><h2>Appearances <small>${apps.filter(t => isSeen(t.id)).length}/${watchable(c.apps).length} seen</small></h2>
         <div class="trows">${apps.map(titleRow).join("") || "<p class='note'>None listed.</p>"}</div></section>
+      ${Conn.forCharacter(DD, id)}
       ${evs.length ? `<section><h2>Key events</h2><div class="ev-list">${evs.map(eventMini).join("")}</div></section>` : ""}
     </article>`;
   }
@@ -290,8 +292,7 @@
     document.getElementById("progress").innerHTML = progressHtml();
     document.getElementById("shieldUnseen").checked = S.shieldUnseen;
     const v = document.getElementById("view");
-    if (kind === "graph") { v.innerHTML = `<div id="gmount"></div>`; Graph.mount(document.getElementById("gmount"), DD, q()); }
-    else if (kind === "prep") v.innerHTML = Features.prep(DD);
+    if (kind === "prep") v.innerHTML = Features.prep(DD);
     else if (kind === "start") v.innerHTML = Newcomers.view(DD);
     else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
@@ -318,7 +319,7 @@
     const ord = ev.target.closest("[data-order]"); if (ord) { S.order = ord.dataset.order; save(); render(); return; }
     const team = ev.target.closest("[data-team]"); if (team) { S.team = team.dataset.team; save(); render(); return; }
   });
-  document.getElementById("search").addEventListener("input", () => { if (route().id && route().kind !== "graph") location.hash = "#/" + route().kind.replace(/^(title|character|event)$/, "$1s"); else render(); });
+  document.getElementById("search").addEventListener("input", () => { if (route().id) location.hash = "#/" + route().kind.replace(/^(title|character|event)$/, "$1s"); else render(); });
 
   const sheet = document.getElementById("sheet"), backdrop = document.getElementById("sheetBackdrop");
   const openSheet = o => { sheet.hidden = !o; backdrop.hidden = !o; };
@@ -358,7 +359,7 @@
   function daysLeftText() { const d = daysLeft(); return d > 1 ? `${d} days to go` : d === 1 ? "Tomorrow" : d === 0 ? "Out today" : "Now in theaters"; }
   document.getElementById("countdown").innerHTML = `<span>DOOMSDAY</span><b>${daysLeft() > 0 ? daysLeft() + "d" : "NOW"}</b>`;
 
-  const DD = { titles, T, C, D, state: () => S, save, render, isSeen, status, eraMatch, titleProtectedBy, groupProtectedBy, spoilBlock, avatar, poster };
+  const DD = { titles, T, C, D, sortTitles, state: () => S, save, render, isSeen, status, eraMatch, titleProtectedBy, groupProtectedBy, spoilBlock, avatar, poster };
   window.DD = DD;
   Features.bind(DD);
   render();
