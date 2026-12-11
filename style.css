@@ -415,3 +415,4 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .cmore { margin-top: 8px; }
 .cmore summary { color: var(--muted); cursor: pointer; font-size: 14px; padding: 6px 0; }
 .cmore .clistw { margin-top: 6px; }
+.vlist .vchan { display: inline-block; margin: 2px 0 0 38px; color: var(--gold); font-size: 13px; }

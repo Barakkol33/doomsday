@@ -121,7 +121,8 @@
     const chapters = (v.chapters || []).map(c => ({ ...c, sec: toSec(c.at) })).filter(c => c.sec != null).sort((a, b) => a.sec - b.sec);
     const host = (() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } })();
     return `<li class="vitem"><div class="vhead"><a href="${esc(atTime(u, start))}" target="_blank" rel="noopener">${Art.icon("film")}<span><b>${esc(v.title || "Recap video")}</b>
-        <small>${esc(v.channel || host)}${start ? " · starts at " + fmtT(start) : ""}</small>${v.note ? `<small class="vnote">${esc(v.note)}</small>` : ""}</span></a></div>
+        <small>${v.channelUrl ? "" : esc(v.channel || host)}${start ? (v.channelUrl ? "" : " · ") + "starts at " + fmtT(start) : ""}</small>${v.note ? `<small class="vnote">${esc(v.note)}</small>` : ""}</span></a></div>
+      ${v.channelUrl && safeUrl(v.channelUrl) ? `<a class="vchan" href="${esc(v.channelUrl)}" target="_blank" rel="noopener">by ${esc(v.channel || "channel")} ↗</a>` : ""}
       ${chapters.length ? `<ol class="vchaps">${chapters.map(c => `<li class="vchap"><a class="vcj" href="${esc(atTime(u, c.sec))}" target="_blank" rel="noopener"><b>${fmtT(c.sec)}</b><span>${esc(c.label || "")}</span></a>${c.title && DD.T[c.title] ? `<a class="vct" href="#/title/${c.title}" aria-label="Open ${esc(DD.T[c.title].title)} page">page →</a>` : ""}</li>`).join("")}</ol>` : ""}</li>`;
   }
   function videos(DD, key) {
