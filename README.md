@@ -39,3 +39,6 @@ Only you add videos, in `data/videos.js`. Visitors just see and open them.
   ] }
 ```
 Put videos in `general` (Doomsday Prep and "New here?" pages) or in `byTitle["title-id"]` (one title's page).
+
+## Visitor stats
+Visits are counted with [GoatCounter](https://barakkol33.goatcounter.com) (no cookies). Each page in the site is counted separately, e.g. `/doomsday/title/thunderbolts` or `/doomsday/prep`.
