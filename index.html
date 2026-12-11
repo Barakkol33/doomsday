@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0a0b10">
   <title>Road to Doomsday · MCU & X-Men Field Guide</title>
+  <meta name="claude:search" content="A dark, comic-styled fan guide to every Marvel Cinematic Universe movie and live-action series plus the Fox X-Men films, built for catching up before Avengers: Doomsday. Browse by movie, character or major event, in release or timeline order, split before and after Endgame. Mark titles as watched to dim them, or flag them to blur spoilers.">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
@@ -55,9 +56,12 @@
     <p class="hint">Your choices are saved in this browser's local storage. Nothing leaves your device.</p>
     <div class="sheet-actions">
       <button id="exportBtn">Export backup</button>
-      <label class="file-btn">Import backup<input type="file" id="importInput" accept="application/json" hidden></label>
+      <label class="file-btn">Import file<input type="file" id="importInput" accept="application/json,.json" hidden></label>
+      <button id="pasteBtn">Paste backup</button>
       <button id="resetBtn" class="danger">Reset all</button>
     </div>
+    <textarea id="pasteBox" hidden placeholder="Paste your backup text here"></textarea>
+    <p class="hint" id="sheetMsg" aria-live="polite"></p>
     <button class="close-sheet" id="closeSheet">Done</button>
   </aside>
 

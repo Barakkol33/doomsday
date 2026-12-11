@@ -303,19 +303,32 @@
   document.getElementById("menuBtn").onclick = () => openSheet(true);
   document.getElementById("closeSheet").onclick = backdrop.onclick = () => openSheet(false);
   document.getElementById("shieldUnseen").onchange = e => { S.shieldUnseen = e.target.checked; S.revealed = {}; save(); render(); };
-  document.getElementById("exportBtn").onclick = () => {
+  const msg = t => { document.getElementById("sheetMsg").textContent = t; };
+  document.getElementById("exportBtn").onclick = async () => {
     const { revealed, ...rest } = S;
-    const blob = new Blob([JSON.stringify(rest, null, 2)], { type: "application/json" });
-    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "doomsday-progress.json"; a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    const json = JSON.stringify(rest);
+    let copied = false;
+    try { await navigator.clipboard.writeText(json); copied = true; } catch (e) { /* clipboard blocked */ }
+    try {
+      const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+      a.download = "doomsday-progress.json"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    } catch (e) { /* downloads blocked */ }
+    msg(copied ? "Backup copied to clipboard (and downloaded if your browser allows)." : "Backup downloaded.");
   };
-  document.getElementById("importInput").onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { const data = JSON.parse(await f.text()); S = { ...defaults, ...data, revealed: {} }; save(); render(); openSheet(false); }
-    catch (err) { alert("That file isn't a valid backup."); }
+  async function importText(text) {
+    try { const data = JSON.parse(text); if (!data || typeof data.status !== "object") throw 0;
+      S = { ...defaults, ...data, revealed: {} }; save(); render(); msg("Backup restored ✓"); }
+    catch (err) { msg("That isn't a valid backup."); }
+  }
+  document.getElementById("importInput").onchange = async e => { const f = e.target.files[0]; if (f) importText(await f.text()); e.target.value = ""; };
+  document.getElementById("pasteBtn").onclick = () => {
+    const box = document.getElementById("pasteBox"); box.hidden = !box.hidden; if (!box.hidden) box.focus();
   };
-  document.getElementById("resetBtn").onclick = () => {
-    if (confirm("Clear all watched / no-spoiler marks?")) { S = { ...defaults, revealed: {} }; save(); render(); openSheet(false); }
+  document.getElementById("pasteBox").addEventListener("input", e => { if (e.target.value.trim().endsWith("}")) importText(e.target.value.trim()); });
+  let resetArmed = false;
+  document.getElementById("resetBtn").onclick = e => {
+    if (!resetArmed) { resetArmed = true; e.target.textContent = "Tap again to clear everything"; setTimeout(() => { resetArmed = false; e.target.textContent = "Reset all"; }, 4000); return; }
+    resetArmed = false; e.target.textContent = "Reset all"; S = { ...defaults, revealed: {} }; save(); render(); msg("All marks cleared.");
   };
 
   // ── Countdown ──────────────────────────────────────────────

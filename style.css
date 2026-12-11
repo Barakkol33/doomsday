@@ -210,3 +210,5 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
   .tmeta h3 { font-size: 13px; }
   .char-hero .avatar.xl { width: 80px; height: 80px; font-size: 32px; }
 }
+
+#pasteBox { width: 100%; min-height: 80px; margin-top: 10px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 10px; padding: 10px; font: 13px/1.4 ui-monospace, monospace; }
