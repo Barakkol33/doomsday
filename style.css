@@ -267,7 +267,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 
 /* ── Videos ── */
 .vlist { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 8px; }
-.vlist li { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
+.vlist > li { display: flex; align-items: center; gap: 8px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 8px 10px; }
 .vlist a { flex: 1; display: flex; gap: 10px; align-items: center; min-width: 0; }
 .vlist .icon { width: 28px; height: 28px; color: var(--red); flex: none; }
 .vlist b { display: block; font-size: 14px; }
@@ -414,14 +414,15 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 @media (max-width: 640px) { .newbie h1 { font-size: 38px; } .term { grid-template-columns: 1fr; gap: 2px; } }
 
 /* ── Video chapters ── */
-.vlist li.vitem { display: block; }
+.vlist > li.vitem { display: block; }
 .vhead { display: flex; align-items: center; gap: 8px; }
 .vnote { display: block; color: #b5b9c9 !important; margin-top: 2px; }
-.vchaps { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 2px 38px; }
-.vchap { display: inline-flex; align-items: center; gap: 4px; background: var(--panel2); border: 1px solid var(--line); border-radius: 99px; padding: 4px 6px 4px 10px; font-size: 13px; }
-.vchap b { color: var(--red); font-variant-numeric: tabular-nums; }
-.vct { color: var(--gold); font-size: 11px; border-left: 1px solid var(--line); padding-left: 6px; }
-.vcdel { background: none; border: 0; color: var(--muted); width: 26px; height: 26px; }
+.vchaps { list-style: none; margin: 10px 0 2px; padding: 0; display: grid; gap: 2px; border-top: 1px solid var(--line); padding-top: 8px; }
+.vchap { display: flex; align-items: center; gap: 8px; }
+.vlist .vcj { flex: 1; display: grid; grid-template-columns: 52px 1fr; gap: 8px; align-items: baseline; padding: 8px 6px; border-radius: 8px; font-size: 14px; min-height: 40px; }
+.vlist .vcj:hover { background: var(--panel2); }
+.vlist .vcj b { display: inline; font-size: 14px; color: var(--red); font-variant-numeric: tabular-nums; text-align: right; }
+.vlist .vct { flex: none; color: var(--gold); font-size: 12px; padding: 8px 6px; white-space: nowrap; }
 .vjump { border-color: #6b5520 !important; background: linear-gradient(120deg, #2b2410, var(--panel)) !important; }
 .vadd { margin: 8px 0 0 38px; font-size: 13px; }
 .vadd summary { color: var(--muted); cursor: pointer; }
