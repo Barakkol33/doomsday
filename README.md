@@ -12,7 +12,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 - **Track what you've watched:** each title can be *Not seen*, *✓ Seen* (the card turns dark, with a "WATCHED" stamp), or *🙈 No spoilers*.
 - **Spoiler protection:** a 🙈 title blurs its own plot, later titles that share its characters, and related characters and events. Tap a blur to reveal it. Settings has a switch to hide spoilers for *everything* you haven't seen.
 - **"Mark everything before this as seen"** to catch up fast.
-- **Connections graph:** an interactive map of characters or titles, linked by what they share.
+- **Connections:** every character and title page shows a small map of its strongest links (who shares the most titles, or which titles share the most characters), with a list explaining why.
 - **Doomsday prep:** readiness score, day-by-day watch plan, swipeable recap, universe map, Infinity Stones trail and recap videos.
 - **Trivia** on each title, unlocked once you mark it seen.
 - **Saved locally:** choices are kept in your browser's localStorage. Export/import a JSON backup from Settings (⋯).
