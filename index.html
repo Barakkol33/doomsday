@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0a0b10">
+  <title>Road to Doomsday · MCU & X-Men Field Guide</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand-row">
+      <a class="brand" href="#/titles"><span class="brand-mark">D</span><span class="brand-text"><span class="rt">Road to </span><b>Doomsday</b></span></a>
+      <a class="countdown" id="countdown" href="#/title/avengers-doomsday"></a>
+      <button class="icon-btn" id="menuBtn" aria-label="Settings">⋯</button>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#/titles" data-tab="titles">Movies &amp; Shows</a>
+      <a href="#/characters" data-tab="characters">Characters</a>
+      <a href="#/events" data-tab="events">Events</a>
+    </nav>
+  </header>
+  <div class="toolbar" id="toolbar">
+      <div class="seg" id="eraSeg">
+        <button data-era="all">All</button>
+        <button data-era="before">Before Endgame</button>
+        <button data-era="after">After Endgame</button>
+        <button data-era="xmen">X-Men</button>
+      </div>
+      <div class="toolbar-row">
+        <div class="seg small" id="orderSeg">
+          <button data-order="release">Release order</button>
+          <button data-order="chrono">Timeline</button>
+        </div>
+        <input type="search" id="search" placeholder="Search…" autocomplete="off">
+      </div>
+      <div class="progress" id="progress"></div>
+  </div>
+
+  <main id="view"></main>
+
+  <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
+  <aside class="sheet" id="sheet" hidden>
+    <h3>Settings</h3>
+    <label class="switch-row">
+      <input type="checkbox" id="shieldUnseen">
+      <span><b>Hide spoilers for everything I haven't seen</b><br><small>Plots of unseen titles, plus characters and events that involve them, start blurred. Tap any blur to reveal it.</small></span>
+    </label>
+    <p class="hint">Tip: on any title, choose <b>🙈 No spoilers</b> to protect just that one, plus later titles that share its characters.</p>
+    <h4>Your data</h4>
+    <p class="hint">Your choices are saved in this browser's local storage. Nothing leaves your device.</p>
+    <div class="sheet-actions">
+      <button id="exportBtn">Export backup</button>
+      <label class="file-btn">Import backup<input type="file" id="importInput" accept="application/json" hidden></label>
+      <button id="resetBtn" class="danger">Reset all</button>
+    </div>
+    <button class="close-sheet" id="closeSheet">Done</button>
+  </aside>
+
+  <footer class="foot">
+    Fan-made guide. Not affiliated with Marvel, Disney or 20th Century Studios. Animated series not included.
+    Add your own pictures with the <code>image</code> field in <code>data/*.js</code>.
+  </footer>
+
+  <script src="data/titles-mcu.js"></script>
+  <script src="data/titles-xmen.js"></script>
+  <script src="data/characters.js"></script>
+  <script src="data/events.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
