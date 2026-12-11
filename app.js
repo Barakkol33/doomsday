@@ -31,7 +31,7 @@
   const PHASE_HUE = { 1: 0, 2: 25, 3: 215, 4: 265, 5: 175, 6: 35 };
 
   // ── State (saved to localStorage) ──────────────────────────
-  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", shieldUnseen: false, revealed: {}, trivia: {}, videos: {}, plan: { hours: 3, helpful: false }, badges: [] };
+  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", shieldUnseen: false, revealed: {}, trivia: {}, videos: {}, plan: { hours: 3, helpful: false } };
   let S = load();
   function load() {
     try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}"), revealed: {} }; }
@@ -289,7 +289,6 @@
     else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
     if (key !== lastRoute) { window.scrollTo(0, isList ? (scrollMemo[key] || 0) : 0); lastRoute = key; }
-    Features.checkBadges(DD);
   }
   window.addEventListener("hashchange", () => { render(); });
   window.addEventListener("scroll", () => { const { kind, id } = route(); if (!id) scrollMemo[kind + "/"] = window.scrollY; }, { passive: true });
