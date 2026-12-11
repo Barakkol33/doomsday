@@ -416,3 +416,15 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .cmore summary { color: var(--muted); cursor: pointer; font-size: 14px; padding: 6px 0; }
 .cmore .clistw { margin-top: 6px; }
 .vlist .vchan { display: inline-block; margin: 2px 0 0 38px; color: var(--gold); font-size: 13px; }
+
+/* ── Recap jump links ── */
+.lrow { flex-wrap: wrap; }
+.lrecap { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: 6px; padding: 2px 0 2px 68px; }
+.rchip { display: inline-flex; align-items: center; gap: 6px; background: #2a0f12; border: 1px solid #7a2a2f; color: #ffc9cb; border-radius: 99px; padding: 5px 12px 5px 8px; font-size: 12px; font-weight: 600; min-height: 32px; }
+.rchip .icon { width: 16px; height: 16px; color: var(--red); }
+.rchip b { color: #fff; font-variant-numeric: tabular-nums; }
+.rchip:hover { background: #3a1418; }
+.drecap { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+.rchip.big { font-size: 14px; padding: 8px 14px 8px 10px; min-height: 40px; }
+.rchip.big .icon { width: 20px; height: 20px; }
+.lrow.seen .lrecap { filter: none; }

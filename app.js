@@ -133,7 +133,7 @@
     const st = status(t.id), rt = Features.runtime[t.id];
     return `<div class="lrow ${st}"><a href="#/title/${t.id}">${poster(t)}<span class="lmain"><b>${esc(t.title)}</b>
       <small>${t.upcoming ? fmtDate(t) : year(t.release)} · ${typeLabel(t)}${rt ? " · " + Features.hm(rt) : ""}${S.order === "chrono" ? ` · <span class="set">set ${esc(t.setIn)}</span>` : ""}</small>
-      <span class="ltag">${esc(t.tagline)}</span>${priBadge(t)}${st === "nospoil" ? `<span class="pri ns">🙈 No spoilers</span>` : ""}</span></a>${statusButtons(t.id, true)}</div>`;
+      <span class="ltag">${esc(t.tagline)}</span>${priBadge(t)}${st === "nospoil" ? `<span class="pri ns">🙈 No spoilers</span>` : ""}</span></a>${statusButtons(t.id, true)}${Features.jumpsFor(DD, t.id).length ? `<div class="lrecap">${Features.jumpChips(DD, t.id)}</div>` : ""}</div>`;
   }
   function titleRow(t) {
     return `<div class="trow ${status(t.id)}"><a href="#/title/${t.id}">${poster(t)}<span><b>${esc(t.title)}</b><small>${year(t.release)} · ${typeLabel(t)}</small></span></a>${statusButtons(t.id, true)}</div>`;
@@ -189,6 +189,7 @@
           <p class="facts">${typeLabel(t)} · Released ${fmtDate(t)} · Set ${esc(t.setIn)}${Features.runtime[id] ? " · " + Features.hm(Features.runtime[id]) : ""} ${priBadge(t)}</p>
           <p class="tagline">${esc(t.tagline)}</p>
           ${statusButtons(id)}
+          ${Features.jumpsFor(DD, id).length ? `<div class="drecap">${Features.jumpChips(DD, id, "big")}</div>` : ""}
           ${!t.upcoming && i > 0 ? `<button class="link-btn" data-markbefore="${id}">✓ Mark everything before this as seen (${S.order === "chrono" ? "timeline" : "release"} order)</button>` : ""}
         </div></div>
       <section><h2>${t.upcoming ? "What we know" : "Key plot points"}</h2>
