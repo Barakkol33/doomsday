@@ -1,5 +1,5 @@
 // Doomsday Prep features: readiness, watch plan, recap cards, universe map, stones trail,
-// badges, trivia and recap videos. Uses the helpers app.js exposes as window.DD.
+// trivia and recap videos. Uses the helpers app.js exposes as window.DD.
 (() => {
   "use strict";
   const X = window.MCU;
@@ -80,39 +80,6 @@
     return rows + DD.spoilBlock("stone-end", DD.groupProtectedBy([end.t]), `<p class="send"><b>Endgame:</b> ${esc(end.text)}</p>`);
   }
 
-  // ── Badges ──
-  const allOf = (DD, pred) => { const l = DD.titles.filter(t => !t.upcoming && pred(t)); return l.length && l.every(t => DD.isSeen(t.id)); };
-  const BADGES = [
-    { id: "first", name: "First step", desc: "Mark your first title as seen", test: DD => DD.titles.some(t => DD.isSeen(t.id)) },
-    { id: "ten", name: "Binge mode", desc: "See 10 titles", test: DD => DD.titles.filter(t => DD.isSeen(t.id)).length >= 10 },
-    ...[1, 2, 3, 4, 5, 6].map(p => ({ id: "phase" + p, name: `Phase ${p} complete`, desc: `Every Phase ${p} title`, test: DD => allOf(DD, t => t.universe === "mcu" && t.phase === p) })),
-    { id: "assembled", name: "Assembled", desc: "All four original Avengers films", test: DD => ["avengers", "avengers-age-of-ultron", "avengers-infinity-war", "avengers-endgame"].every(DD.isSeen) },
-    { id: "infinity", name: "Infinity Saga", desc: "Everything up to Endgame", test: DD => allOf(DD, t => t.era === "before") },
-    { id: "multiverse", name: "Multiverse Saga", desc: "Everything after Endgame", test: DD => allOf(DD, t => t.era === "after") },
-    { id: "mutant", name: "Mutant & proud", desc: "Every Fox X-Men film", test: DD => allOf(DD, t => t.universe === "xmen") },
-    { id: "ready", name: "Doomsday ready", desc: "Every essential title", test: DD => X.priority.essential.every(DD.isSeen) },
-    { id: "trivia10", name: "Know-it-all", desc: "10 trivia answers right", test: DD => triviaScore(DD).right >= 10 },
-    { id: "triviaAll", name: "Watcher", desc: "Every trivia question right", test: DD => { const s = triviaScore(DD); return s.right === s.total; } },
-    { id: "all", name: "Completionist", desc: "Every title in the guide", test: DD => allOf(DD, () => true) }
-  ];
-  const BADGE_ICON = { first: "sparkle", ten: "film", assembled: "chevrons", infinity: "infinity", multiverse: "spiral", mutant: "atom", ready: "target", trivia10: "eye", triviaAll: "crown", all: "crown" };
-  function badges(DD) {
-    return `<div class="badges">${BADGES.map(b => { const on = b.test(DD);
-      return `<div class="badge ${on ? "on" : ""}">${Art.icon(BADGE_ICON[b.id] || "bolt")}<b>${b.name}</b><small>${b.desc}</small></div>`; }).join("")}</div>`;
-  }
-  function checkBadges(DD) {
-    const S = DD.state(); const had = new Set(S.badges || []);
-    const now = BADGES.filter(b => b.test(DD)).map(b => b.id);
-    const fresh = now.filter(id => !had.has(id));
-    S.badges = now; DD.save();
-    if (fresh.length && S.badgesInit) toast(`Badge unlocked: ${BADGES.find(b => b.id === fresh[0]).name}`);
-    S.badgesInit = true;
-  }
-  function toast(text) {
-    let t = document.getElementById("toast"); if (!t) { t = document.createElement("div"); t.id = "toast"; document.body.appendChild(t); }
-    t.textContent = text; t.className = "show"; clearTimeout(t._h); t._h = setTimeout(() => t.className = "", 2800);
-  }
-
   // ── Trivia ──
   function shuffled(arr, seed) { const a = [...arr]; let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) | 0;
     for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) | 0; const j = Math.abs(h) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
@@ -150,7 +117,7 @@
     const ess = X.priority.essential.map(id => DD.T[id]), help = X.priority.helpful.map(id => DD.T[id]);
     const pill = t => `<a class="pill ${DD.isSeen(t.id) ? "seen" : ""}" href="#/title/${t.id}">${DD.isSeen(t.id) ? "✓ " : ""}${esc(t.title)}</a>`;
     return `<div class="prep">
-      <nav class="prep-nav"><a href="#ready">Readiness</a><a href="#plan">Watch plan</a><a href="#recap-sec">Recap</a><a href="#universes">Universes</a><a href="#stones">Stones</a><a href="#videos">Videos</a><a href="#badges">Badges</a></nav>
+      <nav class="prep-nav"><a href="#ready">Readiness</a><a href="#plan">Watch plan</a><a href="#recap-sec">Recap</a><a href="#universes">Universes</a><a href="#stones">Stones</a><a href="#videos">Videos</a></nav>
       <section id="ready" class="ready">
         <div class="meter" style="--p:${p}"><div><b>${p}%</b><small>ready</small></div></div>
         <div><h2>${days > 0 ? `${days} day${days > 1 ? "s" : ""} to Doomsday` : "Doomsday is here"}</h2><p>${readyLabel(p)}</p>
@@ -162,8 +129,7 @@
       <section id="recap-sec"><h2>Previously on…</h2><p class="note">Swipe through the whole saga in about 5 minutes.</p>${recap(DD)}</section>
       <section id="universes"><h2>Universe map</h2><p class="note">Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${universes(DD)}</section>
       <section id="stones"><h2>Infinity Stones trail</h2>${stones(DD)}</section>
-      <section id="videos"><h2>Recap videos</h2>${videos(DD, "general")}</section>
-      <section id="badges"><h2>Badges</h2>${badges(DD)}</section></div>`;
+      <section id="videos"><h2>Recap videos</h2>${videos(DD, "general")}</section></div>`;
   }
 
   // ── Events (delegated) ──
@@ -198,5 +164,5 @@
     });
   }
 
-  window.Features = { prep, trivia, videos, checkBadges, bind, PRI, runtime: X.runtime, hm };
+  window.Features = { prep, trivia, videos, bind, PRI, runtime: X.runtime, hm };
 })();
