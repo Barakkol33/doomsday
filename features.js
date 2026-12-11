@@ -125,6 +125,14 @@
       ${v.channelUrl && safeUrl(v.channelUrl) ? `<a class="vchan" href="${esc(v.channelUrl)}" target="_blank" rel="noopener">by ${esc(v.channel || "channel")} ↗</a>` : ""}
       ${chapters.length ? `<ol class="vchaps">${chapters.map(c => `<li class="vchap"><a class="vcj" href="${esc(atTime(u, c.sec))}" target="_blank" rel="noopener"><b>${fmtT(c.sec)}</b><span>${esc(c.label || "")}</span></a>${c.title && DD.T[c.title] ? `<a class="vct" href="#/title/${c.title}" aria-label="Open ${esc(DD.T[c.title].title)} page">page →</a>` : ""}</li>`).join("")}</ol>` : ""}</li>`;
   }
+  // All "jump to" points (from any curated video) for one title, in order
+  function jumpsFor(DD, id) {
+    return allVideos(DD).flatMap(({ v }) => (v.chapters || []).filter(c => c.title === id && toSec(c.at) != null && safeUrl(v.url))
+      .map(c => ({ sec: toSec(c.at), time: fmtT(toSec(c.at)), label: c.label, url: atTime(v.url, toSec(c.at)), video: v.title || "Recap video" })));
+  }
+  function jumpChips(DD, id, cls = "") {
+    return jumpsFor(DD, id).map(j => `<a class="rchip ${cls}" href="${esc(j.url)}" target="_blank" rel="noopener" title="Open “${esc(j.video)}” at ${j.time}">${Art.icon("film")}<span>Recap at <b>${j.time}</b></span></a>`).join("");
+  }
   function videos(DD, key) {
     const shared = key === "general" ? X.videos.general : (X.videos.byTitle[key] || []);
     const jumps = key === "general" ? [] : allVideos(DD).flatMap(({ v }) => (v.chapters || []).filter(c => c.title === key && toSec(c.at) != null && safeUrl(v.url))
@@ -178,5 +186,5 @@
     });
   }
 
-  window.Features = { prep, trivia, videos, bind, PRI, runtime: X.runtime, hm };
+  window.Features = { prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm };
 })();
