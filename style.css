@@ -381,3 +381,34 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
   .gwrap { height: 62vh; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* ── Newcomers article ── */
+.newbie { max-width: 680px; margin: 0 auto; font-size: 17px; line-height: 1.65; }
+.newbie h1 { font: 46px/1.02 var(--display); letter-spacing: .02em; margin: 6px 0 12px; }
+.newbie .lede { font-size: 19px; color: #d6d9e4; margin: 0 0 10px; }
+.newbie .warn { font-size: 14px; color: var(--ns); background: #1c1533; border: 1px solid #3d2f75; border-radius: 10px; padding: 8px 12px; }
+.newbie section { margin-top: 34px; scroll-margin-top: 110px; }
+.newbie h2 { font: 30px/1.05 var(--display); letter-spacing: .03em; margin-bottom: 8px; color: var(--gold); }
+.newbie h3 { font-size: 17px; margin: 18px 0 4px; }
+.newbie p { margin: 0 0 12px; }
+.newbie b { color: #fff; }
+.ntoc { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 16px 0 0; }
+.ntoc a { white-space: nowrap; background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 13px; color: var(--muted); }
+.ncards { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 8px; margin: 14px 0 16px; }
+.ncard { display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--red); border-radius: 14px; padding: 10px 12px; line-height: 1.35; }
+.ncard:hover { border-color: #3a4054; border-left-color: var(--red); }
+.ncard .avatar.lg { width: 52px; height: 52px; }
+.ncard.t { border-left-color: var(--gold); }
+.ncard.t .poster { width: 48px; flex: none; border-radius: 6px; aspect-ratio: 2/3; }
+.ncard.t .poster-tag, .ncard.t .poster-type { display: none; }
+.ncard.seen { opacity: .55; }
+.ncard span { display: grid; gap: 1px; min-width: 0; }
+.ncard b { font-size: 15px; }
+.ncard i { font-style: normal; color: var(--gold); font-size: 12px; font-weight: 600; }
+.ncard small { color: #b5b9c9; font-size: 13px; }
+.terms { display: grid; gap: 8px; }
+.term { display: grid; grid-template-columns: 130px 1fr; gap: 12px; background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; font-size: 15px; line-height: 1.45; }
+.term b { color: var(--gold); }
+.inline-link { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+.next-cta { display: block; margin: 36px 0 10px; text-align: center; background: var(--red); border-radius: 14px; padding: 14px; font-weight: 800; }
+@media (max-width: 640px) { .newbie h1 { font-size: 38px; } .term { grid-template-columns: 1fr; gap: 2px; } }

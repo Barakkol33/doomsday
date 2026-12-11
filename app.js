@@ -276,7 +276,7 @@
     const key = kind + "/" + (id || "");
     const isList = !id;
     document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", kind === a.dataset.tab || kind + "s" === a.dataset.tab));
-    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep");
+    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep" || kind === "start");
     document.getElementById("toolbar").dataset.kind = kind;
     document.querySelectorAll("#layoutSeg button").forEach(b => b.classList.toggle("on", b.dataset.layout === S.layout));
     document.querySelectorAll("#eraSeg button").forEach(b => b.classList.toggle("on", b.dataset.era === S.era));
@@ -286,6 +286,7 @@
     const v = document.getElementById("view");
     if (kind === "graph") { v.innerHTML = `<div id="gmount"></div>`; Graph.mount(document.getElementById("gmount"), DD, q()); }
     else if (kind === "prep") v.innerHTML = Features.prep(DD);
+    else if (kind === "start") v.innerHTML = Newcomers.view(DD);
     else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
     if (key !== lastRoute) { window.scrollTo(0, isList ? (scrollMemo[key] || 0) : 0); lastRoute = key; }

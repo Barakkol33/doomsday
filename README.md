@@ -5,6 +5,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 **Live site:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) and open `https://barakkol33.github.io/doomsday/`.
 
 ## Features
+- **New here? tab:** a 5-minute plain-language guide to the story so far, with character and title cards along the way.
 - **Three views:** Movies & Shows, Characters, Events. Every page links to the others.
 - **Split into sections:** Before & including Endgame · After Endgame · Coming next (Doomsday) · X-Men (Fox).
 - **Two orders:** release order or in-universe timeline.
