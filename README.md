@@ -26,3 +26,16 @@ Titles get generated scene art and characters get generic power icons (original 
 - `data/events.js`: major events (`titles` and `chars` are ids).
 
 Plain HTML/CSS/JS with no build step. Open `index.html` to run it.
+
+## Recap videos
+Only you add videos, in `data/videos.js`. Visitors just see and open them.
+
+```js
+{ title: "Everything since Endgame: recap", url: "https://www.youtube.com/watch?v=…",
+  channel: "Channel name",          // optional
+  start: "1:23",                    // optional: open the video at this point
+  chapters: [                       // optional "jump to" points
+    { at: "12:30", label: "Loki explained", title: "loki-s1" }  // `title` also adds a "jump to" link on that title's page
+  ] }
+```
+Put videos in `general` (Doomsday Prep and "New here?" pages) or in `byTitle["title-id"]` (one title's page).

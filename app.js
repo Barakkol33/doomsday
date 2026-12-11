@@ -37,7 +37,7 @@
   const PHASE_HUE = { 1: 0, 2: 25, 3: 215, 4: 265, 5: 175, 6: 35 };
 
   // ── State (saved to localStorage) ──────────────────────────
-  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", shieldUnseen: false, revealed: {}, trivia: {}, videos: {}, plan: { hours: 3, helpful: false } };
+  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", shieldUnseen: false, revealed: {}, trivia: {}, plan: { hours: 3, helpful: false } };
   let S = load();
   function load() {
     try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}"), revealed: {} }; }
@@ -196,7 +196,7 @@
       <section><h2>${t.upcoming ? "What's next" : "Credits scenes"}</h2>
         ${spoilBlock("post-" + id, reason, `<p class="post">${esc(t.post)}</p>`)}</section>
       ${Features.trivia(DD, id)}
-      ${t.upcoming ? "" : `<section><h2>Recap videos</h2>${Features.videos(DD, id)}</section>`}
+      ${Features.videos(DD, id) ? `<section><h2>Recap videos</h2>${Features.videos(DD, id)}</section>` : ""}
       ${chars.length ? `<section><h2>Characters</h2><div class="chips">${chars.map(charChip).join("")}</div></section>` : ""}
       ${evs.length ? `<section><h2>Events</h2><div class="ev-list">${evs.map(eventMini).join("")}</div></section>` : ""}
       <nav class="pager">${prev ? `<a href="#/title/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#/title/${next.id}">${esc(next.title)} →</a>` : "<span></span>"}</nav>

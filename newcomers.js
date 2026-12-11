@@ -90,6 +90,7 @@
           ["thunderbolts", "Meet the New Avengers, the team that'll be in Doomsday."],
           ["fantastic-four-first-steps", "Meet the Fantastic Four and get the first glimpse of Doom."]])}
         <p>Want a full schedule that fits your time? Try the <a class="inline-link" href="#/prep">watch plan</a>.</p>
+        ${Features.videos(DD, "general") ? `<h3>Prefer to watch a recap?</h3>${Features.videos(DD, "general")}` : ""}
       </section>
 
       <section id="n8"><h2>Words you'll hear</h2>
