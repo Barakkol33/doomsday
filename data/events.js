@@ -65,8 +65,8 @@ window.MCU.events = [
     summary: "The Celestial Tiamut is frozen rising out of the Indian Ocean.",
     impact: "Celestial Island's adamantium drives the conflict in Brave New World." },
   { id: "spider-identity", name: "Spider-Man Unmasked & Forgotten", when: "2024", chrono: 140, universe: "mcu",
-    titles: ["spider-man-far-from-home", "spider-man-no-way-home", "spider-man-brand-new-day"], chars: ["peter", "mj", "ned", "strange"],
-    summary: "Mysterio reveals Peter's identity; Strange's spell makes everyone forget him.",
+    titles: ["spider-man-far-from-home", "spider-man-no-way-home", "spider-man-brand-new-day", "spider-man-2002", "amazing-spider-man-2", "venom-2"], chars: ["peter", "mj", "ned", "strange", "mysterio", "tobey", "andrew", "goblin", "may"],
+    summary: "Mysterio reveals Peter's identity. A spell to fix it pulls villains and two other Spider-Men from other universes. Aunt May dies, and Strange makes everyone forget Peter.",
     impact: "Leads to Brand New Day's lonely Peter." },
   { id: "incursions", name: "Incursions Introduced", when: "2024", chrono: 150, universe: "mcu",
     titles: ["doctor-strange-multiverse-of-madness"], chars: ["strange", "wanda", "america"],
@@ -113,6 +113,20 @@ window.MCU.events = [
     summary: "Avengers: Doomsday opens December 18, 2026.",
     impact: "Leads to Avengers: Secret Wars (December 2027)." },
 
+  // ── Marvel TV ──
+  { id: "defenders-unite", name: "The Defenders Unite", when: "2017", chrono: 501, universe: "tv",
+    titles: ["daredevil-netflix", "jessica-jones", "luke-cage", "iron-fist", "the-defenders"], chars: ["matt", "jessica", "luke", "danny", "elektra"],
+    summary: "Four street-level heroes team up to stop the Hand, an ancient ninja cult, beneath New York.",
+    impact: "Matt, Jessica, Luke and Danny form the Defenders, and Born Again is now bringing them back." },
+  { id: "fisk-falls", name: "Fisk's First Fall", when: "2015–2018", chrono: 500, universe: "tv",
+    titles: ["daredevil-netflix"], chars: ["matt", "kingpin", "karen", "foggy"],
+    summary: "Daredevil exposes Wilson Fisk and sends him to prison, twice.",
+    impact: "Fisk's grudge with Matt carries into Hawkeye, Echo and Born Again." },
+  // ── Other universes ──
+  { id: "other-spider-men", name: "Three Spider-Men", when: "2002–2014 (other universes)", chrono: 600, universe: "other",
+    titles: ["spider-man-2002", "spider-man-2", "spider-man-3", "amazing-spider-man", "amazing-spider-man-2", "spider-man-no-way-home"], chars: ["tobey", "andrew", "goblin", "docock", "electro"],
+    summary: "Tobey Maguire's and Andrew Garfield's Spider-Men had their own film series, and both join Tom Holland's Peter in No Way Home.",
+    impact: "Proves the earlier films are real universes in the multiverse." },
   // ── Fox X-Men ──
   { id: "cuban-missile-crisis", name: "Cuban Missile Crisis", when: "1962", chrono: 1001, universe: "xmen",
     titles: ["x-men-first-class"], chars: ["xavier", "magneto", "mystique", "beast"],
