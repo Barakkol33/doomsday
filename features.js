@@ -4,6 +4,7 @@
   "use strict";
   const X = window.MCU;
   const DOOMSDAY = "2026-12-18";
+  [X.titlesMcu, X.titlesMcuAnim, X.titlesTv, X.titlesXmen, X.titlesXmenTv, X.titlesOther].forEach(a => (a || []).forEach(t => { if (t.rt && !X.runtime[t.id]) X.runtime[t.id] = t.rt; }));
   const PRI = {}; X.priority.essential.forEach(id => PRI[id] = "essential"); X.priority.helpful.forEach(id => PRI[id] = "helpful");
   const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
   const hm = m => { const h = Math.floor(m / 60), r = Math.round(m % 60); return h ? `${h}h${r ? " " + r + "m" : ""}` : `${r}m`; };

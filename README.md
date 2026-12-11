@@ -7,7 +7,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 ## Features
 - **New here? tab:** a 5-minute plain-language guide to the story so far, with character and title cards along the way.
 - **Three views:** Movies & Shows, Characters, Events. Every page links to the others.
-- **Split into sections:** Before & including Endgame · After Endgame · Coming next (Doomsday) · X-Men (Fox).
+- **Split into sections:** Before & including Endgame · After Endgame · Coming next (Doomsday) · Marvel TV (Netflix, ABC, Hulu) · X-Men (Fox films, shows and X-Men '97) · Other Marvel movies (Sony & Fox: earlier Spider-Men, Venom, Blade, Elektra…). 121 titles, 130 characters.
 - **Two orders:** release order or in-universe timeline.
 - **Track what you've watched:** each title can be *Not seen*, *✓ Seen* (the card turns dark, with a "WATCHED" stamp), or *🙈 No spoilers*.
 - **Spoiler protection:** a 🙈 title blurs its own plot, later titles that share its characters, and related characters and events. Tap a blur to reveal it. Settings has a switch to hide spoilers for *everything* you haven't seen.

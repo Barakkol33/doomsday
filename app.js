@@ -8,24 +8,30 @@
   // ── Data prep ──────────────────────────────────────────────
   const titles = [
     ...D.titlesMcu.map(t => ({ ...t, universe: "mcu" })),
-    ...D.titlesXmen.map(t => ({ ...t, universe: "xmen" }))
+    ...(D.titlesMcuAnim || []).map(t => ({ ...t, universe: t.universe || "mcu" })),
+    ...(D.titlesTv || []).map(t => ({ ...t, universe: "tv" })),
+    ...D.titlesXmen.map(t => ({ ...t, universe: "xmen" })),
+    ...(D.titlesXmenTv || []).map(t => ({ ...t, universe: "xmen" })),
+    ...(D.titlesOther || []).map(t => ({ ...t, universe: "other" }))
   ];
   titles.forEach(t => {
-    t.era = t.universe === "xmen" ? "xmen" : t.upcoming ? "next" : t.release <= ENDGAME ? "before" : "after";
+    t.era = ["xmen", "tv", "other"].includes(t.universe) ? t.universe : t.upcoming ? "next" : t.release <= ENDGAME ? "before" : "after";
   });
+  D.characters.push(...(D.charactersMore || []));
+  D.characters.forEach(c => { if (D.bioUpdates && D.bioUpdates[c.id]) c.bio = D.bioUpdates[c.id]; });
   const T = Object.fromEntries(titles.map(t => [t.id, t]));
   const C = Object.fromEntries(D.characters.map(c => [c.id, c]));
   const E = Object.fromEntries(D.events.map(e => [e.id, e]));
   D.characters.forEach(c => { c.apps = titles.filter(t => t.chars.includes(c.id)).map(t => t.id); });
-  D.events.forEach(e => { e.era = e.universe === "xmen" ? "xmen" : e.upcoming ? "next" : (e.titles.map(id => T[id]).filter(Boolean).some(t => t.era === "before") && e.chrono <= 110) ? "before" : "after"; });
+  D.events.forEach(e => { e.era = ["xmen", "tv", "other"].includes(e.universe) ? e.universe : e.upcoming ? "next" : (e.titles.map(id => T[id]).filter(Boolean).some(t => t.era === "before") && e.chrono <= 110) ? "before" : "after"; });
 
   // Warn about broken references (helps when editing data)
   titles.forEach(t => t.chars.forEach(c => { if (!C[c]) console.warn("Unknown character", c, "in", t.id); }));
   D.events.forEach(e => { e.titles.forEach(id => { if (!T[id]) console.warn("Unknown title", id, "in event", e.id); });
     e.chars.forEach(c => { if (!C[c]) console.warn("Unknown character", c, "in event", e.id); }); });
 
-  const ERA_LABEL = { before: "Before & including Endgame", after: "After Endgame", next: "Coming next", xmen: "X-Men (Fox films)" };
-  const ERA_SUB = { before: "The Infinity Saga · 2008–2019", after: "The Multiverse Saga · 2019–2026", next: "December 18, 2026", xmen: "20th Century Fox · 2000–2020 · its heroes return in Doomsday" };
+  const ERA_LABEL = { before: "Before & including Endgame", after: "After Endgame", next: "Coming next", xmen: "X-Men (Fox films & shows)", tv: "Marvel TV: Netflix, ABC & more", other: "Other Marvel movies" };
+  const ERA_SUB = { before: "The Infinity Saga · 2008–2019", after: "The Multiverse Saga · 2019–2026", next: "December 18, 2026", xmen: "20th Century Fox · 2000–2020, plus the X-Men '97 cartoon · its heroes return in Doomsday", tv: "2013–2020 · Daredevil, Jessica Jones, the Punisher and friends · now part of the MCU's story", other: "Sony & Fox · earlier Spider-Men, Venom, Blade, Elektra and more · some crossed into the MCU" };
   const TEAM_LABEL = { avengers: "Avengers", guardians: "Guardians", street: "Street level", cosmic: "Cosmic", mystic: "Mystic", multiverse: "Multiverse", xmen: "X-Men & Fox", villain: "Villains" };
   const TEAM_HUE = { avengers: 355, guardians: 280, street: 20, cosmic: 210, mystic: 160, multiverse: 45, xmen: 50, villain: 300 };
   const PHASE_HUE = { 1: 0, 2: 25, 3: 215, 4: 265, 5: 175, 6: 35 };
@@ -85,7 +91,7 @@
   const year = d => d.slice(0, 4);
   const fmtDate = t => t.releaseLabel || new Date(t.release + "T12:00:00").toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
   const typeLabel = t => ({ movie: "Movie", series: "Series", special: "Special" }[t.type]);
-  const hueOf = t => t.universe === "xmen" ? 48 : t.upcoming ? 120 : PHASE_HUE[t.phase] ?? 0;
+  const hueOf = t => t.universe === "tv" ? 330 : t.universe === "other" ? 190 : t.universe === "xmen" ? 48 : t.upcoming ? 120 : PHASE_HUE[t.phase] ?? 0;
   const orderKey = t => S.order === "chrono" ? t.chrono : Date.parse(t.release) / 1e11;
   const sortTitles = list => [...list].sort((a, b) => orderKey(a) - orderKey(b));
   const eraMatch = era => S.era === "all" || era === S.era || (S.era === "after" && era === "next");
@@ -94,7 +100,7 @@
   function poster(t, big) {
     const img = t.image ? `<img src="${esc(t.image)}" alt="" loading="lazy">` : Art.posterSvg(t, hueOf(t));
     return `<div class="poster ${big ? "big" : ""}" style="--h:${hueOf(t)}">${img}
-      <span class="poster-tag">${t.universe === "xmen" ? "X-MEN" : t.upcoming ? "SOON" : "PHASE " + t.phase}</span>
+      <span class="poster-tag">${t.universe === "tv" ? "TV" : t.universe === "other" ? "OTHER" : t.universe === "xmen" ? "X-MEN" : t.upcoming ? "SOON" : "PHASE " + t.phase}</span>
       <span class="poster-type">${typeLabel(t)}</span></div>`;
   }
   function avatar(c, size = "") {
@@ -149,7 +155,7 @@
   function viewTitles() {
     const query = q();
     const list = sortTitles(titles.filter(t => eraMatch(t.era) && (!query || t.title.toLowerCase().includes(query))));
-    const eras = ["before", "after", "next", "xmen"].filter(e => list.some(t => t.era === e));
+    const eras = ["before", "after", "next", "tv", "xmen", "other"].filter(e => list.some(t => t.era === e));
     let html = "";
     const dd = T["avengers-doomsday"];
     if (!query && (S.era === "all" || S.era === "after")) html += doomHero(dd);
@@ -178,7 +184,7 @@
       <a class="back" href="#/titles">← All titles</a>
       <div class="detail-hero">${poster(t, true)}
         <div class="detail-head">
-          <span class="kicker">${ERA_LABEL[t.era]}${t.universe === "mcu" && !t.upcoming ? ` · Phase ${t.phase}` : ""}</span>
+          <span class="kicker">${ERA_LABEL[t.era]}${t.universe === "mcu" && t.phase && !t.upcoming ? ` · Phase ${t.phase}` : ""}</span>
           <h1>${esc(t.title)}</h1>
           <p class="facts">${typeLabel(t)} · Released ${fmtDate(t)} · Set ${esc(t.setIn)}${Features.runtime[id] ? " · " + Features.hm(Features.runtime[id]) : ""} ${priBadge(t)}</p>
           <p class="tagline">${esc(t.tagline)}</p>
@@ -198,7 +204,7 @@
   }
   function viewCharacters() {
     const query = q();
-    const ERA_RANK = { before: 0, after: 1, next: 2, xmen: 3 };
+    const ERA_RANK = { before: 0, after: 1, next: 2, tv: 3, xmen: 4, other: 5 };
     const pos = Object.fromEntries(sortTitles(titles).sort((a, b) => ERA_RANK[a.era] - ERA_RANK[b.era]).map((t, i) => [t.id, i]));
     let list = D.characters.filter(c => c.apps.some(id => eraMatch(T[id].era)) || (S.era === "all" && !c.apps.length));
     if (S.team !== "all") list = list.filter(c => c.team === S.team);
@@ -242,7 +248,7 @@
     const releaseOf = e => Math.min(...e.titles.map(id => T[id] ? Date.parse(T[id].release) : Infinity));
     let list = D.events.filter(e => eraMatch(e.era) && (!query || e.name.toLowerCase().includes(query)));
     list.sort((a, b) => S.order === "chrono" ? a.chrono - b.chrono : releaseOf(a) - releaseOf(b));
-    const eras = ["before", "after", "next", "xmen"].filter(er => list.some(e => e.era === er));
+    const eras = ["before", "after", "next", "tv", "xmen", "other"].filter(er => list.some(e => e.era === er));
     return eras.map(er => sectionHead(er) + `<ol class="timeline">${list.filter(e => e.era === er).map(eventItem).join("")}</ol>`).join("") || empty();
   }
   function eventItem(e) {

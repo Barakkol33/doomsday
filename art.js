@@ -58,7 +58,12 @@
     talos: "mask", trevor: "film", simon: "phase", jean: "eye", reed: "stretch", sue: "ghost", johnny: "flame",
     ben: "rock", doom: "crown", thanos: "planet", ultron: "chip", kang: "hourglass", hela: "blade", killmonger: "blade",
     zemo: "mask", redskull: "mask", galactus: "planet", xavier: "eye", magneto: "magnet", cyclops: "target",
-    jeanfox: "flame", storm: "cloud", rogue: "heart", mystique: "mask", beast: "atom", nightcrawler: "ghost"
+    jeanfox: "flame", storm: "cloud", rogue: "heart", mystique: "mask", beast: "atom", nightcrawler: "ghost",
+    peggy: "chevrons", coulson: "eye", hill: "chevrons", happy: "heart", may: "heart", hank: "lens", janet: "lens", okoye: "blade", mbaku: "crown",
+    namor: "crown", heimdall: "eye", odin: "crown", frigga: "sparkle", yondu: "target", korg: "rock", mysterio: "eye", goblin: "flame", docock: "gear",
+    electro: "bolt", venom: "mask", tobey: "atom", andrew: "atom", mordo: "spiral", clea: "spiral", karen: "scales", foggy: "scales", bullseye: "target",
+    jessica: "fist", luke: "fist", danny: "fist", elektra: "blade", blade: "blade", wenwu: "crown", gorr: "blade", adam: "sparkle", silversurfer: "planet",
+    franklin: "sparkle", cassandra: "eye", watcher: "eye", leader: "atom", tommy: "bolt", ego: "planet", highevo: "atom"
   };
   const icon = (name, cls = "") => `<svg class="icon ${cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${I[name] || I.sparkle}</svg>`;
 
@@ -86,7 +91,16 @@
     "x-men": "school", "x2": "school", "x-men-last-stand": "phoenix", "x-men-origins-wolverine": "war",
     "x-men-first-class": "ocean", "the-wolverine": "realm", "x-men-days-of-future-past": "split",
     "deadpool": "city", "x-men-apocalypse": "desert", "logan": "desert", "deadpool-2": "city",
-    "dark-phoenix": "phoenix", "the-new-mutants": "school"
+    "dark-phoenix": "phoenix", "the-new-mutants": "school",
+    "what-if-s1": "branches", "what-if-s2": "branches", "what-if-s3": "branches", "i-am-groot": "jungle", "x-men-97": "school", "x-men-97-s2": "phoenix",
+    "your-friendly-neighborhood-spider-man": "city", "eyes-of-wakanda": "jungle", "marvel-zombies": "void",
+    "agents-of-shield": "tech", "agent-carter": "war", "daredevil-netflix": "city", "jessica-jones": "city", "luke-cage": "city", "iron-fist": "mystic",
+    "the-defenders": "city", "inhumans": "space", "the-punisher-netflix": "city", "runaways": "city", "cloak-and-dagger": "mystic", "helstrom": "mystic",
+    "legion": "mystic", "the-gifted": "school", "blade-1998": "city", "blade-2": "city", "blade-trinity": "city", "spider-man-2002": "city", "spider-man-2": "city",
+    "spider-man-3": "city", "daredevil-2003": "city", "elektra-2005": "mystic", "hulk-2003": "desert", "punisher-2004": "city", "punisher-war-zone": "city",
+    "fantastic-four-2005": "space", "fantastic-four-silver-surfer": "space", "fantastic-four-2015": "portal", "ghost-rider": "desert", "ghost-rider-2": "desert",
+    "amazing-spider-man": "city", "amazing-spider-man-2": "city", "venom": "city", "venom-2": "city", "venom-3": "desert", "morbius": "city", "madame-web": "city",
+    "kraven": "jungle", "spider-verse": "portal", "spider-verse-2": "portal", "spider-noir": "war"
   };
 
   function stars(r, n, h, maxY = 300) {
