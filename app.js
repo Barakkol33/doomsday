@@ -31,7 +31,7 @@
   const PHASE_HUE = { 1: 0, 2: 25, 3: 215, 4: 265, 5: 175, 6: 35 };
 
   // ── State (saved to localStorage) ──────────────────────────
-  const defaults = { status: {}, era: "all", order: "release", team: "all", shieldUnseen: false, revealed: {} };
+  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", shieldUnseen: false, revealed: {}, trivia: {}, videos: {}, plan: { hours: 3, helpful: false }, badges: [] };
   let S = load();
   function load() {
     try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}"), revealed: {} }; }
@@ -92,13 +92,13 @@
   const q = () => (document.getElementById("search").value || "").trim().toLowerCase();
 
   function poster(t, big) {
-    const img = t.image ? `<img src="${esc(t.image)}" alt="" loading="lazy">` : `<span class="initials">${esc(initials(t.title))}</span>`;
+    const img = t.image ? `<img src="${esc(t.image)}" alt="" loading="lazy">` : Art.posterSvg(t, hueOf(t));
     return `<div class="poster ${big ? "big" : ""}" style="--h:${hueOf(t)}">${img}
       <span class="poster-tag">${t.universe === "xmen" ? "X-MEN" : t.upcoming ? "SOON" : "PHASE " + t.phase}</span>
       <span class="poster-type">${typeLabel(t)}</span></div>`;
   }
   function avatar(c, size = "") {
-    const inner = c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : esc(initials(c.name));
+    const inner = c.image ? `<img src="${esc(c.image)}" alt="" loading="lazy">` : Art.icon(Art.charIcon(c.id));
     return `<span class="avatar ${size}" style="--h:${TEAM_HUE[c.team] ?? 0}">${inner}</span>`;
   }
   function statusButtons(id, compact) {
@@ -121,6 +121,13 @@
       <div class="tmeta"><h3>${esc(t.title)}</h3>
       <p>${t.upcoming ? fmtDate(t) : year(t.release)} · ${typeLabel(t)}${S.order === "chrono" ? ` · <span class="set">set ${esc(t.setIn)}</span>` : ""}</p></div>
       ${statusButtons(t.id, true)}</a>`;
+  }
+  function priBadge(t) { const p = Features.PRI[t.id]; return p ? `<span class="pri ${p}">${p === "essential" ? "Essential" : "Helpful"}</span>` : ""; }
+  function titleListRow(t) {
+    const st = status(t.id), rt = Features.runtime[t.id];
+    return `<div class="lrow ${st}"><a href="#/title/${t.id}">${poster(t)}<span class="lmain"><b>${esc(t.title)}</b>
+      <small>${t.upcoming ? fmtDate(t) : year(t.release)} · ${typeLabel(t)}${rt ? " · " + Features.hm(rt) : ""}${S.order === "chrono" ? ` · <span class="set">set ${esc(t.setIn)}</span>` : ""}</small>
+      <span class="ltag">${esc(t.tagline)}</span>${priBadge(t)}${st === "nospoil" ? `<span class="pri ns">🙈 No spoilers</span>` : ""}</span></a>${statusButtons(t.id, true)}</div>`;
   }
   function titleRow(t) {
     return `<div class="trow ${status(t.id)}"><a href="#/title/${t.id}">${poster(t)}<span><b>${esc(t.title)}</b><small>${year(t.release)} · ${typeLabel(t)}</small></span></a>${statusButtons(t.id, true)}</div>`;
@@ -149,7 +156,8 @@
     if (S.order === "chrono") html += `<p class="note">Timeline order is in-universe and approximate. Each section still keeps its own titles.</p>`;
     for (const era of eras) {
       if (era === "next" && !query) continue; // shown in hero
-      html += sectionHead(era) + `<div class="grid">${list.filter(t => t.era === era).map(titleCard).join("")}</div>`;
+      const items = list.filter(t => t.era === era);
+      html += sectionHead(era) + (S.layout === "grid" ? `<div class="grid">${items.map(titleCard).join("")}</div>` : `<div class="lrows">${items.map(titleListRow).join("")}</div>`);
     }
     return html || empty();
   }
@@ -172,7 +180,7 @@
         <div class="detail-head">
           <span class="kicker">${ERA_LABEL[t.era]}${t.universe === "mcu" && !t.upcoming ? ` · Phase ${t.phase}` : ""}</span>
           <h1>${esc(t.title)}</h1>
-          <p class="facts">${typeLabel(t)} · Released ${fmtDate(t)} · Set ${esc(t.setIn)}</p>
+          <p class="facts">${typeLabel(t)} · Released ${fmtDate(t)} · Set ${esc(t.setIn)}${Features.runtime[id] ? " · " + Features.hm(Features.runtime[id]) : ""} ${priBadge(t)}</p>
           <p class="tagline">${esc(t.tagline)}</p>
           ${statusButtons(id)}
           ${!t.upcoming && i > 0 ? `<button class="link-btn" data-markbefore="${id}">✓ Mark everything before this as seen (${S.order === "chrono" ? "timeline" : "release"} order)</button>` : ""}
@@ -181,6 +189,8 @@
         ${spoilBlock("plot-" + id, reason, `<ol class="plot">${t.plot.map(p => `<li>${esc(p)}</li>`).join("")}</ol>`)}</section>
       <section><h2>${t.upcoming ? "What's next" : "Credits scenes"}</h2>
         ${spoilBlock("post-" + id, reason, `<p class="post">${esc(t.post)}</p>`)}</section>
+      ${Features.trivia(DD, id)}
+      ${t.upcoming ? "" : `<section><h2>Recap videos</h2>${Features.videos(DD, id)}</section>`}
       ${chars.length ? `<section><h2>Characters</h2><div class="chips">${chars.map(charChip).join("")}</div></section>` : ""}
       ${evs.length ? `<section><h2>Events</h2><div class="ev-list">${evs.map(eventMini).join("")}</div></section>` : ""}
       <nav class="pager">${prev ? `<a href="#/title/${prev.id}">← ${esc(prev.title)}</a>` : "<span></span>"}${next ? `<a href="#/title/${next.id}">${esc(next.title)} →</a>` : "<span></span>"}</nav>
@@ -197,7 +207,7 @@
     list.sort((a, b) => first(a) - first(b));
     const chips = ["all", ...Object.keys(TEAM_LABEL)].map(k => `<button class="${S.team === k ? "on" : ""}" data-team="${k}">${k === "all" ? "All" : TEAM_LABEL[k]}</button>`).join("");
     return `<div class="filter-chips">${chips}</div><p class="note">Ordered by first appearance (${S.order === "chrono" ? "timeline" : "release"} order).</p>
-      <div class="grid cgrid">${list.map(charCard).join("") || empty()}</div>`;
+      <div class="${S.layout === "grid" ? "grid cgrid" : "clist"}">${list.map(charCard).join("") || empty()}</div>`;
   }
   function charCard(c) {
     const w = watchable(c.apps).filter(t => eraMatch(t.era));
@@ -265,16 +275,21 @@
     const { kind, id } = route();
     const key = kind + "/" + (id || "");
     const isList = !id;
-    document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", kind.startsWith(a.dataset.tab.slice(0, -1))));
-    document.getElementById("toolbar").classList.toggle("detail-mode", !isList);
+    document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", kind === a.dataset.tab || kind + "s" === a.dataset.tab));
+    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep");
+    document.getElementById("toolbar").dataset.kind = kind;
+    document.querySelectorAll("#layoutSeg button").forEach(b => b.classList.toggle("on", b.dataset.layout === S.layout));
     document.querySelectorAll("#eraSeg button").forEach(b => b.classList.toggle("on", b.dataset.era === S.era));
     document.querySelectorAll("#orderSeg button").forEach(b => b.classList.toggle("on", b.dataset.order === S.order));
     document.getElementById("progress").innerHTML = progressHtml();
     document.getElementById("shieldUnseen").checked = S.shieldUnseen;
     const v = document.getElementById("view");
-    v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
+    if (kind === "graph") { v.innerHTML = `<div id="gmount"></div>`; Graph.mount(document.getElementById("gmount"), DD, q()); }
+    else if (kind === "prep") v.innerHTML = Features.prep(DD);
+    else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
     if (key !== lastRoute) { window.scrollTo(0, isList ? (scrollMemo[key] || 0) : 0); lastRoute = key; }
+    Features.checkBadges(DD);
   }
   window.addEventListener("hashchange", () => { render(); });
   window.addEventListener("scroll", () => { const { kind, id } = route(); if (!id) scrollMemo[kind + "/"] = window.scrollY; }, { passive: true });
@@ -293,10 +308,11 @@
       save(); render(); return;
     }
     const era = ev.target.closest("[data-era]"); if (era) { S.era = era.dataset.era; save(); render(); return; }
+    const lay = ev.target.closest("[data-layout]"); if (lay) { S.layout = lay.dataset.layout; save(); render(); return; }
     const ord = ev.target.closest("[data-order]"); if (ord) { S.order = ord.dataset.order; save(); render(); return; }
     const team = ev.target.closest("[data-team]"); if (team) { S.team = team.dataset.team; save(); render(); return; }
   });
-  document.getElementById("search").addEventListener("input", () => { if (route().id) location.hash = "#/" + route().kind.replace(/^(title|character|event)$/, "$1s"); else render(); });
+  document.getElementById("search").addEventListener("input", () => { if (route().id && route().kind !== "graph") location.hash = "#/" + route().kind.replace(/^(title|character|event)$/, "$1s"); else render(); });
 
   const sheet = document.getElementById("sheet"), backdrop = document.getElementById("sheetBackdrop");
   const openSheet = o => { sheet.hidden = !o; backdrop.hidden = !o; };
@@ -336,5 +352,8 @@
   function daysLeftText() { const d = daysLeft(); return d > 1 ? `${d} days to go` : d === 1 ? "Tomorrow" : d === 0 ? "Out today" : "Now in theaters"; }
   document.getElementById("countdown").innerHTML = `<span>DOOMSDAY</span><b>${daysLeft() > 0 ? daysLeft() + "d" : "NOW"}</b>`;
 
+  const DD = { titles, T, C, D, state: () => S, save, render, isSeen, status, eraMatch, titleProtectedBy, groupProtectedBy, spoilBlock, avatar, poster };
+  window.DD = DD;
+  Features.bind(DD);
   render();
 })();
