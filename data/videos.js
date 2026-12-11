@@ -1,7 +1,7 @@
 // Recap videos shown to every visitor. Links open on YouTube.
 //
 // Each video:
-//   { title: "Name", url: "https://www.youtube.com/watch?v=…", channel: "Channel (optional)",
+//   { title: "Name", url: "https://www.youtube.com/watch?v=…", channel: "Channel (optional)", channelUrl: "https://www.youtube.com/@… (optional)",
 //     start: "1:23" (optional: open the video at this point),
 //     chapters: [ { at: "12:30", label: "Loki explained", title: "loki-s1" } ] (optional) }
 // A chapter's `title` (a title id) also puts a "jump to" link on that movie/show's page.
@@ -10,8 +10,9 @@
 window.MCU = window.MCU || {};
 window.MCU.videos = {
   general: [
-    { title: "Everything since Endgame: recap", url: "https://www.youtube.com/watch?v=-m8qRdB45ZA",
-      note: "Recommended. About an hour, going in order from Endgame to the newest Doomsday footage and pointing out every clue that leads to Doom. Tap a timestamp to jump to a part.",
+    { title: "Entire MCU Timeline After Endgame Till Doomsday Explained in 57 Minutes", url: "https://www.youtube.com/watch?v=-m8qRdB45ZA",
+      channel: "DypsyYaps", channelUrl: "https://www.youtube.com/@DypsyYaps",
+      note: "Recommended. Just under an hour, going in order from Endgame to the newest Doomsday footage and pointing out every clue that leads to Doom. Tap a timestamp to jump to a part.",
       chapters: [
         {"at": "0:00", "label": "What Doomsday is about", "title": "avengers-doomsday"},
         {"at": "0:40", "label": "The three universes, and what an incursion is"},
