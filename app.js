@@ -128,6 +128,21 @@
       <p>${t.upcoming ? fmtDate(t) : year(t.release)} · ${typeLabel(t)}${S.order === "chrono" ? ` · <span class="set">set ${esc(t.setIn)}</span>` : ""}</p></div>
       ${statusButtons(t.id, true)}</a>`;
   }
+  // Google search links, phrased to find the screen version rather than the comics
+  const FOX = new Set(["xmen"]);
+  function searchLinks(q) {
+    const e = encodeURIComponent(q);
+    return `<div class="glinks"><a href="https://www.google.com/search?q=${e}" target="_blank" rel="noopener">Search on Google ↗</a><a href="https://www.google.com/search?tbm=isch&q=${e}" target="_blank" rel="noopener">Google Images ↗</a></div>`;
+  }
+  function titleQuery(t) { return `${t.title} ${year(t.release)} ${t.type === "movie" ? "movie" : t.type === "special" ? "Marvel special" : "TV series"}`; }
+  function charQuery(c) {
+    const actor = c.actor.split(/[/(]/)[0].replace(/→.*/, "").trim();
+    const name = c.name.replace(/\s*\(.*?\)/g, "");
+    const who = c.alias && !/^(the |“)/i.test(c.alias) && c.alias.length < 30 ? `${name} ${c.alias}` : name;
+    if (FOX.has(c.team) && c.id !== "jean") return `${who} X-Men movie ${actor}`;
+    if (c.team === "multiverse" && ["tobey", "andrew", "venom", "blade"].includes(c.id)) return `${who} ${actor} movie`;
+    return `MCU ${who} ${actor}`;
+  }
   function priBadge(t) { const p = Features.PRI[t.id]; return p ? `<span class="pri ${p}">${p === "essential" ? "Essential" : "Helpful"}</span>` : ""; }
   function titleListRow(t) {
     const st = status(t.id), rt = Features.runtime[t.id];
@@ -188,6 +203,7 @@
           <h1>${esc(t.title)}</h1>
           <p class="facts">${typeLabel(t)} · Released ${fmtDate(t)} · Set ${esc(t.setIn)}${Features.runtime[id] ? " · " + Features.hm(Features.runtime[id]) : ""} ${priBadge(t)}</p>
           <p class="tagline">${esc(t.tagline)}</p>
+          ${searchLinks(titleQuery(t))}
           ${statusButtons(id)}
           ${Features.jumpsFor(DD, id).length ? `<div class="drecap">${Features.jumpChips(DD, id, "big")}</div>` : ""}
           ${!t.upcoming && i > 0 ? `<button class="link-btn" data-markbefore="${id}">✓ Mark everything before this as seen (${S.order === "chrono" ? "timeline" : "release"} order)</button>` : ""}
@@ -235,7 +251,7 @@
       <a class="back" href="#/characters">← All characters</a>
       <div class="char-hero">${avatar(c, "xl")}<div>
         <span class="kicker">${TEAM_LABEL[c.team]}</span><h1>${esc(c.name)}</h1>
-        ${c.alias ? `<p class="alias big">${esc(c.alias)}</p>` : ""}<p class="facts">Played by ${esc(c.actor)}</p></div></div>
+        ${c.alias ? `<p class="alias big">${esc(c.alias)}</p>` : ""}<p class="facts">Played by ${esc(c.actor)}</p>${searchLinks(charQuery(c))}</div></div>
       <section><h2>Story so far</h2>${spoilBlock("cbio-" + id, reason, `<p class="status-line"><b>Status:</b> ${esc(c.status)}</p><p>${esc(c.bio)}</p>`)}</section>
       <section><h2>Appearances <small>${apps.filter(t => isSeen(t.id)).length}/${watchable(c.apps).length} seen</small></h2>
         <div class="trows">${apps.map(titleRow).join("") || "<p class='note'>None listed.</p>"}</div></section>

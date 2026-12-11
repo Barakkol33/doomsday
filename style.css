@@ -428,3 +428,9 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .rchip.big { font-size: 14px; padding: 8px 14px 8px 10px; min-height: 40px; }
 .rchip.big .icon { width: 20px; height: 20px; }
 .lrow.seen .lrecap { filter: none; }
+
+/* ── Google links ── */
+.glinks { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 12px; }
+.glinks a { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 13px; color: #c9ccd8; min-height: 32px; display: inline-flex; align-items: center; }
+.glinks a:hover { border-color: #4a5068; color: var(--text); }
+.char-hero .glinks { margin: 8px 0 0; }
