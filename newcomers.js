@@ -21,7 +21,7 @@
       <p class="lede">You don't need to watch 70 movies and shows to enjoy <b>Avengers: Doomsday</b>. Here's what's going on, in plain words.</p>
       <p class="warn">Heads up: this guide gives away the big twists. That's the point.</p>
 
-      <nav class="ntoc">${["Events", "The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear"].map((h, i) => `<a href="#n${i - 1 < 0 ? "ev" : i - 1}">${h}</a>`).join("")}</nav>
+      <nav class="ntoc">${["Events", "The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear", "Universe map"].map((h, i) => `<a href="#n${i - 1 < 0 ? "ev" : i - 1}">${h}</a>`).join("")}</nav>
 
       <section id="nev"><h2>Events</h2><p>The whole saga in 13 cards. Swipe or use the arrows.</p>${Features.recap(DD)}</section>
 
@@ -109,6 +109,8 @@
           ${term("Post-credits scene", "A short scene after the credits that teases what's next. Always stay for them.")}
         </div>
       </section>
+
+      <section id="n9"><h2>Universe map</h2><p>Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${Features.universes(DD)}</section>
 
       <a class="next-cta" href="#/prep">Next step: Doomsday prep →</a>
     </article>`;
