@@ -462,3 +462,5 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .ncard .evi { flex: none; width: 52px; height: 52px; border-radius: 12px; display: grid; place-items: center; background: radial-gradient(circle at 30% 25%, #6d55d8, #2a1d5c); color: #fff; }
 .ncard .evi .icon { width: 58%; height: 58%; }
 .ncard.e i { color: #b7a9ff; }
+.ntoc { flex-wrap: wrap; overflow-x: visible; }
+.ntoc a { padding: 6px 11px; }
