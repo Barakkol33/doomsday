@@ -147,19 +147,36 @@
     const ess = X.priority.essential.map(id => DD.T[id]), help = X.priority.helpful.map(id => DD.T[id]);
     const pill = t => `<a class="pill ${DD.isSeen(t.id) ? "seen" : ""}" href="#/title/${t.id}">${DD.isSeen(t.id) ? "✓ " : ""}${esc(t.title)}</a>`;
     return `<div class="prep">
-      <nav class="prep-nav"><a href="#ready">Readiness</a><a href="#plan">Watch plan</a><a href="#recap-sec">Recap</a><a href="#universes">Universes</a><a href="#stones">Stones</a><a href="#videos">Videos</a></nav>
+      <nav class="prep-nav"><a href="#ready">Readiness</a><a href="#must">What to watch</a><a href="#plan">Watch plan</a></nav>
       <section id="ready" class="ready">
         <div class="meter" style="--p:${p}"><div><b>${p}%</b><small>ready</small></div></div>
         <div><h2>${days > 0 ? `${days} day${days > 1 ? "s" : ""} to Doomsday` : "Doomsday is here"}</h2><p>${readyLabel(p)}</p>
         <p class="small">Trivia: ${ts.right}/${ts.total} right · ${DD.titles.filter(t => DD.isSeen(t.id)).length} titles seen</p></div></section>
-      <section><h2>Essential <small>(counts 3×)</small></h2><div class="pills">${ess.map(pill).join("")}</div>
+      <section id="must"><h2>Essential <small>(counts 3×)</small></h2><div class="pills">${ess.map(pill).join("")}</div>
         <h2 class="mt">Helpful <small>(counts 1×)</small></h2><div class="pills">${help.map(pill).join("")}</div>
         <p class="hint">Priority picks are this guide's own judgment of what sets up Doomsday.</p></section>
-      <section id="plan"><h2>Watch plan</h2>${plan(DD)}</section>
+      <section id="plan"><h2>Watch plan</h2>${plan(DD)}</section></div>`;
+  }
+
+  // ── Home page ──
+  function home(DD) {
+    const days = daysUntilDoomsday();
+    const seen = DD.titles.filter(t => DD.isSeen(t.id)).length, total = DD.titles.filter(t => !t.upcoming).length;
+    const tiles = [
+      ["#/start", "New here?", "The whole story in 5 minutes, in plain words.", "sparkle"],
+      ["#/titles", "Movies & shows", `${total} titles. Mark what you've seen.`, "film"],
+      ["#/characters", "Characters", `${DD.D.characters.length} heroes and villains, with who they're connected to.`, "mask"],
+      ["#/events", "Events", "The big moments, from the Snap to the multiverse.", "hourglass"],
+      ["#/prep", "Doomsday prep", "How ready you are, and a watch plan for the week.", "target"]
+    ];
+    return `<div class="home">
+      <a class="doom-hero" href="#/title/avengers-doomsday"><div><small>NEXT ON THE TIMELINE</small><h2>Avengers: Doomsday</h2>
+        <p>${days > 1 ? days + " days to go" : days === 1 ? "Tomorrow" : days === 0 ? "Out today" : "Now in theaters"}. Heroes from several universes against Doctor Doom.${seen ? ` You've seen ${seen} of ${total} titles.` : ""}</p></div><span class="doom-mask">DOOM</span></a>
+      <nav class="hometiles">${tiles.map(([h, t, d, i]) => `<a href="${h}">${Art.icon(i)}<span><b>${t}</b><small>${d}</small></span></a>`).join("")}</nav>
       <section id="recap-sec"><h2>Previously on…</h2><p class="note">Swipe through the whole saga in about 5 minutes.</p>${recap(DD)}</section>
       <section id="universes"><h2>Universe map</h2><p class="note">Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${universes(DD)}</section>
-      <section id="stones"><h2>Infinity Stones trail</h2>${stones(DD)}</section>
-      ${videos(DD, "general") ? `<section id="videos"><h2>Recap videos</h2>${videos(DD, "general")}</section>` : ""}</div>`;
+      <section id="stones"><h2>Infinity Stones trail</h2><p class="note">Where each Stone was, movie by movie. Tap a step to open that title.</p>${stones(DD)}</section>
+    </div>`;
   }
 
   // ── Events (delegated) ──
@@ -186,5 +203,5 @@
     });
   }
 
-  window.Features = { prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm };
+  window.Features = { home, prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm };
 })();
