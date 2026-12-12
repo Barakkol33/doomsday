@@ -5,7 +5,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 **Live site:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) and open `https://barakkol33.github.io/doomsday/`.
 
 ## Features
-- **New here? tab:** a 5-minute plain-language guide to the story so far, with character and title cards along the way.
+- **Quick reminder:** a 5-minute plain-language guide to the story so far, starting with the saga in 13 swipeable event cards, with character and title cards along the way.
 - **Three views:** Movies & Shows, Characters, Events. Every page links to the others.
 - **Split into sections:** Before & including Endgame · After Endgame · Coming next (Doomsday) · Marvel TV (Netflix, ABC, Hulu) · X-Men (Fox films, shows and X-Men '97) · Other Marvel movies (Sony & Fox: earlier Spider-Men, Venom, Blade, Elektra…). 121 titles, 130 characters.
 - **Two orders:** release order or in-universe timeline.
@@ -13,7 +13,8 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 - **Spoiler protection:** a 🙈 title blurs its own plot, later titles that share its characters, and related characters and events. Tap a blur to reveal it. Settings has a switch to hide spoilers for *everything* you haven't seen.
 - **"Mark everything before this as seen"** to catch up fast.
 - **Connections:** every character and title page shows a small map of its strongest links (who shares the most titles, or which titles share the most characters), with a list explaining why.
-- **Home:** Doomsday countdown, quick links, a swipeable "Previously on…" recap, the universe map and the Infinity Stones trail.
+- **Home:** Doomsday countdown, quick links and the universe map.
+- **More:** extras, like the Infinity Stones trail.
 - **Doomsday prep:** readiness score, what to watch, and a day-by-day watch plan.
 - **Trivia** on each title, unlocked once you mark it seen.
 - **Saved locally:** choices are kept in your browser's localStorage. Export/import a JSON backup from Settings (⋯).
@@ -39,7 +40,7 @@ Only you add videos, in `data/videos.js`. Visitors just see and open them.
     { at: "12:30", label: "Loki explained", title: "loki-s1" }  // `title` also adds a "jump to" link on that title's page
   ] }
 ```
-Put videos in `general` (Doomsday Prep and "New here?" pages) or in `byTitle["title-id"]` (one title's page).
+Put videos in `general` (the Quick reminder page) or in `byTitle["title-id"]` (one title's page).
 
 ## Visitor stats
 Visits are counted with [GoatCounter](https://barakkol33.goatcounter.com) (no cookies). Each page in the site is counted separately, e.g. `/doomsday/title/thunderbolts` or `/doomsday/prep`.
