@@ -5,7 +5,6 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 **Live site:** turn on GitHub Pages (Settings → Pages → Deploy from branch → `main` / root) and open `https://barakkol33.github.io/doomsday/`.
 
 ## Features
-- **Quick reminder:** a 5-minute plain-language guide to the story so far, starting with the saga in 13 swipeable event cards, with character and title cards along the way.
 - **Three views:** Movies & Shows, Characters, Events. Every page links to the others.
 - **Split into sections:** Before & including Endgame · After Endgame · Coming next (Doomsday) · Marvel TV (Netflix, ABC, Hulu) · X-Men (Fox films, shows and X-Men '97) · Other Marvel movies (Sony & Fox: earlier Spider-Men, Venom, Blade, Elektra…). 121 titles, 130 characters.
 - **Two orders:** release order or in-universe timeline.
@@ -13,7 +12,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 - **Spoiler protection:** a 🙈 title blurs its own plot, later titles that share its characters, and related characters and events. Tap a blur to reveal it. Settings has a switch to hide spoilers for *everything* you haven't seen.
 - **"Mark everything before this as seen"** to catch up fast.
 - **Connections:** every character and title page shows a small map of its strongest links (who shares the most titles, or which titles share the most characters), with a list explaining why.
-- **Home:** Doomsday countdown, quick links and the universe map.
+- **Quick reminder (landing page):** the saga in 13 event cards, a plain-language catch-up, a glossary and the universe map.
 - **More:** extras, like the Infinity Stones trail.
 - **Doomsday prep:** readiness score, what to watch, and a day-by-day watch plan.
 - **Trivia** on each title, unlocked once you mark it seen.
