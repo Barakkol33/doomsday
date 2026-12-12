@@ -454,3 +454,6 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
   .hometiles small { font-size: 12px; }
   .doom-hero { padding: 18px; }
 }
+.newbie .rcard h3 { font: 30px/1.05 var(--display); letter-spacing: .03em; color: var(--text); margin: 8px 0 10px; }
+.newbie .rcard p { font-size: 16px; line-height: 1.55; margin: 0; }
+.more-h { font: 44px/1 var(--display); letter-spacing: .02em; margin: 4px 0 6px; }

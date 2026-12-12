@@ -299,7 +299,7 @@
     const key = kind + "/" + (id || "");
     const isList = !id;
     document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", kind === a.dataset.tab || kind + "s" === a.dataset.tab));
-    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep" || kind === "start" || kind === "home");
+    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep" || kind === "start" || kind === "home" || kind === "more");
     document.getElementById("toolbar").dataset.kind = kind;
     document.querySelectorAll("#layoutSeg button").forEach(b => b.classList.toggle("on", b.dataset.layout === S.layout));
     document.querySelectorAll("#eraSeg button").forEach(b => b.classList.toggle("on", b.dataset.era === S.era));
@@ -308,6 +308,7 @@
     document.getElementById("shieldUnseen").checked = S.shieldUnseen;
     const v = document.getElementById("view");
     if (kind === "home") v.innerHTML = Features.home(DD);
+    else if (kind === "more") v.innerHTML = Features.more(DD);
     else if (kind === "prep") v.innerHTML = Features.prep(DD);
     else if (kind === "start") v.innerHTML = Newcomers.view(DD);
     else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)

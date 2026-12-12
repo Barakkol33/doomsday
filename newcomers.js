@@ -1,4 +1,4 @@
-// "New here?" article: a plain-language, need-to-know guide with inline character and title cards.
+// "Quick reminder" article: a plain-language, need-to-know guide with the Events recap cards and inline character and title cards.
 (() => {
   "use strict";
   const esc = s => String(s ?? "").replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
@@ -16,12 +16,14 @@
 
   function view(DD) {
     return `<article class="newbie">
-      <p class="kicker">New here? Start with this</p>
+      <p class="kicker">Quick reminder</p>
       <h1>The Marvel story so far, in 5 minutes</h1>
       <p class="lede">You don't need to watch 70 movies and shows to enjoy <b>Avengers: Doomsday</b>. Here's what's going on, in plain words.</p>
       <p class="warn">Heads up: this guide gives away the big twists. That's the point.</p>
 
-      <nav class="ntoc">${["The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear"].map((h, i) => `<a href="#n${i}">${h}</a>`).join("")}</nav>
+      <nav class="ntoc">${["Events", "The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear"].map((h, i) => `<a href="#n${i - 1 < 0 ? "ev" : i - 1}">${h}</a>`).join("")}</nav>
+
+      <section id="nev"><h2>Events</h2><p>The whole saga in 13 cards. Swipe or use the arrows.</p>${Features.recap(DD)}</section>
 
       <section id="n0"><h2>The short version</h2>
         <p>Since 2008, Marvel has made movies and TV shows that all happen in <b>one shared world</b>. Heroes from one movie show up in another, and events in one story change all the others. It's like a giant TV series where each film is an episode.</p>
@@ -108,7 +110,7 @@
         </div>
       </section>
 
-      <a class="next-cta" href="#/prep">You're ready for the next step: Doomsday prep →</a>
+      <a class="next-cta" href="#/prep">Next step: Doomsday prep →</a>
     </article>`;
   }
 

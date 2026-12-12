@@ -163,19 +163,26 @@
     const days = daysUntilDoomsday();
     const seen = DD.titles.filter(t => DD.isSeen(t.id)).length, total = DD.titles.filter(t => !t.upcoming).length;
     const tiles = [
-      ["#/start", "New here?", "The whole story in 5 minutes, in plain words.", "sparkle"],
+      ["#/start", "Quick reminder", "The whole story in 5 minutes, in plain words.", "sparkle"],
       ["#/titles", "Movies & shows", `${total} titles. Mark what you've seen.`, "film"],
       ["#/characters", "Characters", `${DD.D.characters.length} heroes and villains, with who they're connected to.`, "mask"],
       ["#/events", "Events", "The big moments, from the Snap to the multiverse.", "hourglass"],
-      ["#/prep", "Doomsday prep", "How ready you are, and a watch plan for the week.", "target"]
+      ["#/prep", "Doomsday prep", "How ready you are, and a watch plan for the week.", "target"],
+      ["#/more", "More", "Extras, like where every Infinity Stone was.", "sparkle"]
     ];
     return `<div class="home">
       <a class="doom-hero" href="#/title/avengers-doomsday"><div><small>NEXT ON THE TIMELINE</small><h2>Avengers: Doomsday</h2>
         <p>${days > 1 ? days + " days to go" : days === 1 ? "Tomorrow" : days === 0 ? "Out today" : "Now in theaters"}. Heroes from several universes against Doctor Doom.${seen ? ` You've seen ${seen} of ${total} titles.` : ""}</p></div><span class="doom-mask">DOOM</span></a>
       <nav class="hometiles">${tiles.map(([h, t, d, i]) => `<a href="${h}">${Art.icon(i)}<span><b>${t}</b><small>${d}</small></span></a>`).join("")}</nav>
-      <section id="recap-sec"><h2>Previously on…</h2><p class="note">Swipe through the whole saga in about 5 minutes.</p>${recap(DD)}</section>
       <section id="universes"><h2>Universe map</h2><p class="note">Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${universes(DD)}</section>
-      <section id="stones"><h2>Infinity Stones trail</h2><p class="note">Where each Stone was, movie by movie. Tap a step to open that title.</p>${stones(DD)}</section>
+    </div>`;
+  }
+
+  // ── More page (extras) ──
+  function more(DD) {
+    return `<div class="home">
+      <h1 class="more-h">More</h1><p class="note">Extras for fans who want to go deeper.</p>
+      <section id="stones"><h2>Infinity Stones trail</h2><p class="note">Background from the first saga: where each Stone was, movie by movie. The Stones were destroyed or returned in Endgame, so they matter less for Doomsday. Tap a step to open that title.</p>${stones(DD)}</section>
     </div>`;
   }
 
@@ -203,5 +210,5 @@
     });
   }
 
-  window.Features = { home, prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm };
+  window.Features = { home, more, recap, prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm };
 })();
