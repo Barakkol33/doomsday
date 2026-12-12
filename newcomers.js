@@ -111,8 +111,6 @@
       </section>
 
       <section id="n9"><h2>Universe map</h2><p>Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${Features.universes(DD)}</section>
-
-      <a class="next-cta" href="#/prep">Next step: Doomsday prep →</a>
     </article>`;
   }
 
