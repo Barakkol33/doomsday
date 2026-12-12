@@ -34,13 +34,13 @@
       const label = `<text y="${rr + 13}" text-anchor="middle" class="${big ? "big" : ""}">${esc(short(p.label, big ? 22 : 15))}</text>`;
       return `<a href="${p.href}" class="cnode${big ? " center" : ""}"><g transform="translate(${p.x.toFixed(1)} ${p.y.toFixed(1)})">${shape}${label}${big ? "" : `<text y="4" text-anchor="middle" class="w">${p.w}</text>`}</g></a>`;
     };
-    return `<svg class="cring" viewBox="0 0 ${W} ${H}" role="img" aria-label="Connections map">${lines}${pos.map(p => node(p, false)).join("")}${node({ ...center, x: cx, y: cy }, true)}</svg>`;
+    return `<svg class="cring" viewBox="0 0 ${W} ${H}" role="img" aria-label="${I18N.t("Connections map")}">${lines}${pos.map(p => node(p, false)).join("")}${node({ ...center, x: cx, y: cy }, true)}</svg>`;
   }
 
   function list(rows, whyPrefix, max = 8) {
-    const row = r => `<li><a href="${r.href}"><b>${esc(r.label)}</b><span class="cw">${r.w} shared</span></a><small>${whyPrefix} ${r.why}</small></li>`;
+    const row = r => `<li><a href="${r.href}"><b>${esc(r.label)}</b><span class="cw">${r.w} ${I18N.t("shared")}</span></a><small>${I18N.t(whyPrefix)} ${r.why}</small></li>`;
     const top = rows.slice(0, max), rest = rows.slice(max, 30);
-    return `<ol class="clistw">${top.map(row).join("")}</ol>${rest.length ? `<details class="cmore"><summary>Show ${rest.length} more</summary><ol class="clistw">${rest.map(row).join("")}</ol></details>` : ""}`;
+    return `<ol class="clistw">${top.map(row).join("")}</ol>${rest.length ? `<details class="cmore"><summary>${esc(I18N.tf("Show {n} more", { n: rest.length }))}</summary><ol class="clistw">${rest.map(row).join("")}</ol></details>` : ""}`;
   }
 
   function forCharacter(DD, id) {
@@ -50,7 +50,7 @@
     const rows = ranked.map(({ o, shared }) => ({ id: o.id, label: o.name, w: shared.length, hue: TEAM_HUE[o.team] ?? 0, icon: Art.charIcon(o.id), href: `#/character/${o.id}`,
       why: DD.sortTitles(shared.map(t => DD.T[t])).map(t => esc(t.title)).join(" · ") }));
     const center = { label: c.name, w: 0, hue: TEAM_HUE[c.team] ?? 0, icon: Art.charIcon(c.id), href: `#/character/${c.id}` };
-    return `<section class="conn"><h2>Connections</h2><p class="note">Who ${esc(c.name.split(" ")[0])} shares the most screen time with. Number = titles together. Tap anyone to jump to them.</p>
+    return `<section class="conn"><h2>${I18N.t("Connections")}</h2><p class="note">${esc(I18N.tf("Who {name} shares the most screen time with. Number = titles together. Tap anyone to jump to them.", { name: c.name.split(" ")[0] }))}</p>
       ${ring(center, rows.slice(0, 8), "char")}${list(rows, "Together in:")}</section>`;
   }
 
@@ -62,7 +62,7 @@
     const rows = ranked.map(({ o, shared }) => ({ id: o.id, t: o, label: o.title, w: shared.length, hue: hueOf(o), href: `#/title/${o.id}`,
       why: shared.map(c => esc(DD.C[c].name)).join(" · ") }));
     const center = { t, label: t.title, w: 0, hue: hueOf(t), href: `#/title/${t.id}` };
-    return `<section class="conn"><h2>Connected movies &amp; shows</h2><p class="note">Titles that share the most characters with this one. Number = characters in common.</p>
+    return `<section class="conn"><h2>${I18N.t("Connected movies & shows")}</h2><p class="note">${I18N.t("Titles that share the most characters with this one. Number = characters in common.")}</p>
       ${ring(center, rows.slice(0, 8), "title")}${list(rows, "Shared characters:")}</section>`;
   }
 
