@@ -385,7 +385,7 @@
   function daysLeftText() { const d = daysLeft(); return d > 1 ? `${d} days to go` : d === 1 ? "Tomorrow" : d === 0 ? "Out today" : "Now in theaters"; }
   document.getElementById("countdown").innerHTML = `<span>DOOMSDAY</span><b>${daysLeft() > 0 ? daysLeft() + "d" : "NOW"}</b>`;
 
-  const DD = { titles, T, C, D, sortTitles, state: () => S, save, render, isSeen, status, eraMatch, titleProtectedBy, groupProtectedBy, spoilBlock, avatar, poster };
+  const DD = { titles, T, C, E, D, sortTitles, state: () => S, save, render, isSeen, status, eraMatch, titleProtectedBy, groupProtectedBy, spoilBlock, avatar, poster };
   window.DD = DD;
   Features.bind(DD);
   render();

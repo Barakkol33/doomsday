@@ -12,6 +12,13 @@
     return `<div class="ncards">${list.map(([id, note]) => { const t = DD.T[id]; if (!t) return "";
       return `<a class="ncard t ${DD.isSeen(id) ? "seen" : ""}" href="#/title/${id}">${DD.poster(t)}<span><b>${esc(t.title)}</b><i>${t.release.slice(0, 4)}${t.upcoming ? " · coming Dec 18" : ""}</i><small>${esc(note)}</small></span></a>`; }).join("")}</div>`;
   }
+  // Event cards: icon + name + when + a newcomer-friendly one-liner
+  const EV_ICON = { "battle-of-new-york": "planet", "avengers-civil-war": "split", "the-snap": "sparkle", "time-heist": "hourglass", "battle-of-earth": "chevrons",
+    "multiverse-unleashed": "infinity", "incursions": "planet", "spider-identity": "mask", "new-avengers": "chevrons", "galactus-828": "planet", "void-in-the-void": "ghost", "marvels-tear": "phase", "jean-awakening": "eye", "doomsday": "crown" };
+  function events(DD, list) {
+    return `<div class="ncards">${list.map(([id, note]) => { const e = DD.E[id]; if (!e) return "";
+      return `<a class="ncard e" href="#/event/${id}"><span class="evi">${Art.icon(EV_ICON[id] === "split" ? "bolt" : (EV_ICON[id] || "hourglass"))}</span><span><b>${esc(e.name)}</b><i>${esc(e.when)}</i><small>${esc(note)}</small></span></a>`; }).join("")}</div>`;
+  }
   const term = (w, d) => `<div class="term"><b>${w}</b><span>${d}</span></div>`;
 
   function view(DD) {
@@ -21,9 +28,7 @@
       <p class="lede">You don't need to watch 70 movies and shows to enjoy <b>Avengers: Doomsday</b>. Here's what's going on, in plain words.</p>
       <p class="warn">Heads up: this guide gives away the big twists. That's the point.</p>
 
-      <nav class="ntoc">${["Events", "The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear", "Universe map"].map((h, i) => `<a href="#n${i - 1 < 0 ? "ev" : i - 1}">${h}</a>`).join("")}</nav>
-
-      <section id="nev"><h2>Events</h2><p>The whole saga in 13 cards. Swipe or use the arrows.</p>${Features.recap(DD)}</section>
+      <nav class="ntoc">${["The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear", "Universe map"].map((h, i) => `<a href="#n${i}">${h}</a>`).join("")}</nav>
 
       <section id="n0"><h2>The short version</h2>
         <p>Since 2008, Marvel has made movies and TV shows that all happen in <b>one shared world</b>. Heroes from one movie show up in another, and events in one story change all the others. It's like a giant TV series where each film is an episode.</p>
@@ -39,23 +44,27 @@
           ["natasha", "A former Russian spy and expert fighter."],
           ["clint", "A master archer."]])}
         <p>Over the years more heroes joined: a teenage <b>Spider-Man</b>, the king of a hidden African nation called <b>Black Panther</b>, a sorcerer named <b>Doctor Strange</b>, a band of space misfits called the <b>Guardians of the Galaxy</b>, and many more.</p>
+        ${events(DD, [["battle-of-new-york", "The first time the Avengers fight together, against an alien invasion."], ["avengers-civil-war", "The team splits over government control, and doesn't recover in time for Thanos."]])}
       </section>
 
       <section id="n2"><h2>The big villain: Thanos</h2>
         <p>Scattered across the universe were six magic gems called the <b>Infinity Stones</b>. Together they give total power. For ten years of movies, the heroes kept running into them without knowing the bigger picture.</p>
         ${chars(DD, [["thanos", "A giant alien who believes the universe is overcrowded and wants to “fix” it."]])}
         <p>Thanos collected all six Stones and, with a snap of his fingers, made <b>half of all living things disappear</b>, including many heroes. This is called <b>the Snap</b>, and the heroes lost.</p>
+        ${events(DD, [["the-snap", "Half of all life vanishes."]])}
         ${titles(DD, [["avengers-infinity-war", "Thanos hunts the Stones. The heroes lose."], ["avengers-endgame", "Five years later, they try to undo it."]])}
       </section>
 
       <section id="n3"><h2>Five years later: winning, at a cost</h2>
         <p>The surviving heroes used time travel to borrow the Stones from the past and bring everyone back. They won, but <b>Iron Man died</b> saving everyone, and <b>Black Widow</b> sacrificed herself too. <b>Captain America</b> retired and handed his shield to his friend Sam.</p>
+        ${events(DD, [["time-heist", "Time travel to borrow the Stones from the past."], ["battle-of-earth", "The final battle, and Tony's sacrifice."]])}
         <p>The world was left without its biggest heroes. New ones stepped up:</p>
         ${chars(DD, [["sam", "The new Captain America. No superpowers, just wings and heart."],
           ["shuri", "A genius inventor, now the Black Panther after her brother's death."],
           ["yelena", "Black Widow's sister. Leads a scrappy team of antiheroes."],
           ["bucky", "Captain America's best friend, once a brainwashed assassin, now on the good side."]])}
         <p>Yelena's team of misfits and former villains, the <b>Thunderbolts</b>, saved New York, and the government rebranded them as the <b>New Avengers</b>. They're in Doomsday.</p>
+        ${events(DD, [["new-avengers", "Antiheroes save New York and get a new name."]])}
       </section>
 
       <section id="n4"><h2>The multiverse, explained simply</h2>
@@ -63,6 +72,7 @@
         <p>For a long time, a secret agency called the <b>TVA</b> trimmed extra branches to keep one tidy timeline. When that system fell apart, branches started growing wildly. Loki (Thor's mischievous brother) ended up holding the whole tree together.</p>
         ${chars(DD, [["loki", "Thor's trickster brother. Started as a villain, ended up guarding all of reality."]])}
         <p>The danger: when two branches grow into each other, they crash. Marvel calls this an <b>incursion</b>. Picture two soap bubbles touching. Both pop, and everything in them is gone.</p>
+        ${events(DD, [["multiverse-unleashed", "One death sets every timeline free."], ["incursions", "Universes can crash into each other."], ["spider-identity", "Spider-Man is unmasked, then forgotten by everyone."]])}
         ${titles(DD, [["loki-s1", "How the multiverse broke open."], ["doctor-strange-multiverse-of-madness", "Where incursions are explained."]])}
       </section>
 
@@ -70,10 +80,12 @@
         <p>Because universes are touching now, heroes from <b>other worlds</b> are crossing over. Two groups matter most for Doomsday.</p>
         <h3>The Fantastic Four</h3>
         <p>A family of explorers from a different Earth (a stylish, 1960s-looking world). They got powers in space, and they recently saved their world from Galactus, a giant who eats planets. At the end of their movie, they traveled to our universe.</p>
+        ${events(DD, [["galactus-828", "Their fight with Galactus, and Doom's first appearance."]])}
         ${chars(DD, [["reed", "The genius leader. Can stretch his body like rubber."], ["sue", "Can turn invisible and make force fields. Reed's wife."],
           ["johnny", "Sue's brother. Bursts into flame and flies."], ["ben", "Reed's best friend, made of living rock."]])}
         <h3>The X-Men</h3>
         <p>Before Disney owned them, the X-Men starred in their own series of movies (2000–2020) from a different studio, set in <b>their own universe</b>. They're <b>mutants</b>: people born with powers, often feared by ordinary humans. Now, thanks to the multiverse, those same characters (and many of the same actors) are coming to Doomsday.</p>
+        ${events(DD, [["void-in-the-void", "Deadpool brings the old Fox world into the picture."], ["marvels-tear", "A rift opens into a universe with the X-Men's Beast."]])}
         ${chars(DD, [["xavier", "A powerful mind reader who runs a school for mutants."], ["magneto", "Controls metal. Xavier's old friend and rival."],
           ["cyclops", "Shoots energy beams from his eyes."], ["wade", "Deadpool: a joking, unkillable mercenary who knows he's in a movie."]])}
       </section>

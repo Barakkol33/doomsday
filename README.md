@@ -12,7 +12,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 - **Spoiler protection:** a 🙈 title blurs its own plot, later titles that share its characters, and related characters and events. Tap a blur to reveal it. Settings has a switch to hide spoilers for *everything* you haven't seen.
 - **"Mark everything before this as seen"** to catch up fast.
 - **Connections:** every character and title page shows a small map of its strongest links (who shares the most titles, or which titles share the most characters), with a list explaining why.
-- **Quick reminder (landing page):** the saga in 13 event cards, a plain-language catch-up, a glossary and the universe map.
+- **Quick reminder (landing page):** a plain-language catch-up with character, movie and event cards along the way, a glossary and the universe map.
 - **More:** extras, like the Infinity Stones trail.
 - **Watch plan:** readiness score, what to watch, and a day-by-day watch plan.
 - **Trivia** on each title, unlocked once you mark it seen.
