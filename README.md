@@ -43,3 +43,6 @@ Put videos in `general` (the Quick reminder page) or in `byTitle["title-id"]` (o
 
 ## Visitor stats
 Visits are counted with [GoatCounter](https://barakkol33.goatcounter.com) (no cookies). Each page in the site is counted separately, e.g. `/doomsday/title/thunderbolts` or `/doomsday/prep`.
+
+## Publishing updates
+Local files in `index.html` carry a `?v=…` version tag so browsers load fresh copies after each update. When you change a file, bump the tag (any new number works).
