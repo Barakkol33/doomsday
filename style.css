@@ -475,3 +475,49 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .stamp.sm { font-size: 15px; letter-spacing: .08em; white-space: nowrap; }
 
 .toolbar[data-kind="characters"] #priSeg, .toolbar[data-kind="events"] #priSeg { display: none; }
+
+/* ── Language switch ── */
+.langseg { display: flex; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 2px; }
+.langseg button { background: none; border: 0; color: var(--muted); font-size: 12px; font-weight: 700; padding: 6px 8px; border-radius: 8px; min-width: 34px; }
+.langseg button.on { background: var(--panel2); color: var(--text); box-shadow: inset 0 0 0 1px #343a4e; }
+
+/* ── Hebrew: font and right-to-left layout ── */
+html[lang="he"] { --display: "Rubik", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; --body: "Rubik", "Arial Hebrew", "Noto Sans Hebrew", Arial, sans-serif; }
+html[lang="he"] h1, html[lang="he"] h2, html[lang="he"] .section-head h2, html[lang="he"] .detail h1, html[lang="he"] .newbie h1,
+html[lang="he"] .newbie h2, html[lang="he"] .detail section > h2, html[lang="he"] .brand-text, html[lang="he"] .stamp, html[lang="he"] .more-h,
+html[lang="he"] .countdown b, html[lang="he"] .doom-mask { letter-spacing: 0; font-weight: 800; }
+html[lang="he"] .section-head h2 { font-size: 26px; line-height: 1.15; }
+html[lang="he"] .detail h1 { font-size: 36px; line-height: 1.15; }
+html[lang="he"] .newbie h1 { font-size: 36px; line-height: 1.15; }
+html[lang="he"] .newbie h2 { font-size: 26px; line-height: 1.2; }
+html[lang="he"] .detail section > h2 { font-size: 21px; line-height: 1.2; }
+html[lang="he"] .stamp { font-size: 22px; }
+html[lang="he"] .countdown span, html[lang="he"] .poster-tag, html[lang="he"] .kicker { letter-spacing: 0; }
+
+[dir="rtl"] .doom-mask { right: auto; left: -10px; }
+[dir="rtl"] .section-head { padding-left: 0; padding-right: 12px; border-left: 0; border-right: 4px solid var(--red); }
+[dir="rtl"] .section-head.era-after { border-right-color: #8b6cf6; }
+[dir="rtl"] .section-head.era-xmen { border-right-color: var(--gold); }
+[dir="rtl"] .section-head.era-next { border-right-color: var(--green); }
+[dir="rtl"] .poster-tag, [dir="rtl"] .poster-type { left: auto; right: 8px; }
+[dir="rtl"] .ns-badge { right: auto; left: 8px; }
+[dir="rtl"] .plot { padding-left: 0; padding-right: 22px; }
+[dir="rtl"] .timeline { padding: 0 22px 0 0; }
+[dir="rtl"] .timeline::before { left: auto; right: 6px; }
+[dir="rtl"] .tl-item .dot { left: auto; right: -21px; }
+[dir="rtl"] .facts .pri { margin-left: 0; margin-right: 4px; }
+[dir="rtl"] .clist .stamp.sm { right: auto; left: 12px; transform: translateY(-50%) rotate(8deg); }
+[dir="rtl"] .chip i { margin-left: 0; margin-right: 2px; }
+[dir="rtl"] .sstep { border-left: 1px solid var(--line); border-right: 3px solid var(--c); }
+[dir="rtl"] .ncard { border-left: 1px solid var(--line); border-right: 3px solid var(--red); }
+[dir="rtl"] .ncard.t { border-right-color: var(--gold); }
+[dir="rtl"] .ncard.e { border-right-color: #8b6cf6; }
+[dir="rtl"] .ncard:hover { border-left-color: #3a4054; }
+[dir="rtl"] .vlist .vcj b { text-align: left; }
+[dir="rtl"] .lrecap { padding-left: 0; padding-right: 68px; }
+[dir="rtl"] .vlist .vchan { margin-left: 0; margin-right: 38px; }
+[dir="rtl"] .switch-row, [dir="rtl"] .sheet-actions { direction: rtl; }
+[dir="rtl"] .stamp { transform: translate(50%, -50%) rotate(12deg); left: auto; right: 50%; }
+[dir="rtl"] .stamp.sm { transform: translate(50%, -50%) rotate(12deg); }
+/* Keep numbers, timestamps and English names readable inside Hebrew text */
+[dir="rtl"] .vcj b, [dir="rtl"] .rchip b, [dir="rtl"] .countdown b { unicode-bidi: isolate; direction: ltr; }

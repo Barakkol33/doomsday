@@ -59,6 +59,10 @@
       <div class="recap-nav"><button data-recap="-1" aria-label="Previous card">←</button><button data-recap="1" aria-label="Next card">→</button></div></div>`;
   }
 
+  const HE = () => (I18N.lang === "he" ? I18N.he() : {});
+  const vLabel = l => (HE().videoLabels || {})[l] || l;
+  const vNote = n => (I18N.lang === "he" && HE().videoNote) ? HE().videoNote : n;
+
   // ── Universe map ──
   function universes(DD) {
     const placed = new Set(X.universes.flatMap(u => u.chars || []));
@@ -66,37 +70,40 @@
     return `<div class="umap">${X.universes.map(u => {
       let list = u.chars ? u.chars.map(id => DD.C[id]) : DD.D.characters.filter(c => !placed.has(c.id) && cast.has(c.id));
       list = list.filter(Boolean);
-      return `<div class="ucard" style="--h:${u.hue}"><h3>${esc(u.name)}</h3><p>${esc(u.sub)}${u.id === "616" ? ". Showing only those announced for Doomsday." : ""}</p>
-        <div class="chips">${list.map(c => `<a class="chip ${cast.has(c.id) ? "cast" : ""}" href="#/character/${c.id}" title="${esc(X.universeNotes[c.id] || "")}">${DD.avatar(c, "xs")}<span>${esc(c.name)}</span>${cast.has(c.id) ? "<i>Doomsday</i>" : ""}</a>`).join("")}</div></div>`; }).join("")}</div>`;
+      return `<div class="ucard" style="--h:${u.hue}"><h3>${esc(u.name)}</h3><p>${esc(u.sub)}${u.id === "616" ? (I18N.lang === "he" ? ". מוצגים רק מי שהוכרזו ליום הדין." : ". Showing only those announced for Doomsday.") : ""}</p>
+        <div class="chips">${list.map(c => `<a class="chip ${cast.has(c.id) ? "cast" : ""}" href="#/character/${c.id}" title="${esc((HE().universeNotes || {})[c.id] || X.universeNotes[c.id] || "")}">${DD.avatar(c, "xs")}<span>${esc(c.name)}</span>${cast.has(c.id) ? `<i>${I18N.t("Doomsday")}</i>` : ""}</a>`).join("")}</div></div>`; }).join("")}</div>`;
   }
 
   // ── Infinity Stones ──
   function stones(DD) {
+    const HS = HE().stones;
     const rows = X.stones.map(s => {
       const reason = DD.groupProtectedBy(s.steps.map(x => x.t));
-      const steps = s.steps.map(x => `<a class="sstep" href="#/title/${x.t}"><small>${esc(DD.T[x.t].title)}</small>${esc(x.text)}</a>`).join(`<span class="sarrow">→</span>`);
-      return `<div class="srow" style="--c:${s.color}"><div class="sgem"><span></span><b>${s.name}</b></div>${DD.spoilBlock("stone-" + s.name, reason, `<div class="ssteps">${steps}</div>`)}</div>`;
+      const steps = s.steps.map((x, k) => `<a class="sstep" href="#/title/${x.t}"><small>${esc(DD.T[x.t].title)}</small>${esc(HS ? HS.steps[s.name][k] : x.text)}</a>`).join(`<span class="sarrow">${I18N.lang === "he" ? "←" : "→"}</span>`);
+      return `<div class="srow" style="--c:${s.color}"><div class="sgem"><span></span><b>${HS ? HS.names[s.name] : s.name}</b></div>${DD.spoilBlock("stone-" + s.name, reason, `<div class="ssteps">${steps}</div>`)}</div>`;
     }).join("");
     const end = X.stonesEnd;
-    return rows + DD.spoilBlock("stone-end", DD.groupProtectedBy([end.t]), `<p class="send"><b>Endgame:</b> ${esc(end.text)}</p>`);
+    return rows + DD.spoilBlock("stone-end", DD.groupProtectedBy([end.t]), `<p class="send"><b>${I18N.t("Endgame:")}</b> ${esc(HS ? HS.end : end.text)}</p>`);
   }
 
   // ── Trivia ──
   function shuffled(arr, seed) { const a = [...arr]; let h = 0; for (const ch of seed) h = (h * 31 + ch.charCodeAt(0)) | 0;
     for (let i = a.length - 1; i > 0; i--) { h = (h * 1103515245 + 12345) | 0; const j = Math.abs(h) % (i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; }
   function triviaScore(DD) { const S = DD.state(); let right = 0, total = 0, answered = 0;
-    for (const [id, qs] of Object.entries(X.trivia)) qs.forEach((q, i) => { total++; const ans = (S.trivia || {})[id + ":" + i]; if (ans) { answered++; if (ans === q.a) right++; } });
+    for (const [id, qs] of Object.entries(X.trivia)) qs.forEach((q, i) => { total++; const ans = (S.trivia || {})[id + ":" + i]; if (ans != null) { answered++; if (ansIndex(q, ans) === 0) right++; } });
     return { right, total, answered }; }
+  const ansIndex = (q, v) => v == null ? null : typeof v === "number" ? v : /^i:\d+$/.test(v) ? +v.slice(2) : [q.a, ...q.o].indexOf(v);
   function trivia(DD, id) {
-    const qs = X.trivia[id]; if (!qs) return "";
-    if (!DD.isSeen(id)) return `<section><h2>Trivia</h2><p class="locked">${Art.icon("lens")} Mark this as seen to unlock ${qs.length} question${qs.length > 1 ? "s" : ""}.</p></section>`;
+    const qsEn = X.trivia[id]; if (!qsEn) return "";
+    const qs = (HE().trivia || {})[id] || qsEn;
+    if (!DD.isSeen(id)) return `<section><h2>${I18N.t("Trivia")}</h2><p class="locked">${Art.icon("lens")} ${I18N.lang === "he" ? I18N.tf("Mark this as seen to unlock {n} question(s).", { n: qs.length }) : `Mark this as seen to unlock ${qs.length} question${qs.length > 1 ? "s" : ""}.`}</p></section>`;
     const S = DD.state();
-    return `<section><h2>Trivia</h2>${qs.map((q, i) => { const key = id + ":" + i, ans = (S.trivia || {})[key];
-      const opts = shuffled([q.a, ...q.o], key);
+    return `<section><h2>${I18N.t("Trivia")}</h2>${qs.map((q, i) => { const key = id + ":" + i, ai = ansIndex(qsEn[i], (S.trivia || {})[key]), answered = ai != null && ai >= 0;
+      const opts = shuffled([q.a, ...q.o].map((text, k) => ({ text, k })), key);
       return `<div class="quiz"><p>${esc(q.q)}</p><div class="qopts">${opts.map(o => {
-        const cls = ans ? (o === q.a ? "right" : o === ans ? "wrong" : "dim") : "";
-        return `<button class="${cls}" data-quiz="${key}" data-ans="${esc(o)}" ${ans ? "disabled" : ""}>${esc(o)}</button>`; }).join("")}</div>
-        ${ans ? `<p class="qres ${ans === q.a ? "ok" : ""}">${ans === q.a ? "Correct!" : "Not quite. It's " + esc(q.a) + "."} <button class="link-btn inline" data-quizreset="${key}">Try again</button></p>` : ""}</div>`; }).join("")}</section>`;
+        const cls = answered ? (o.k === 0 ? "right" : o.k === ai ? "wrong" : "dim") : "";
+        return `<button class="${cls}" data-quiz="${key}" data-ans="i:${o.k}" ${answered ? "disabled" : ""}>${esc(o.text)}</button>`; }).join("")}</div>
+        ${answered ? `<p class="qres ${ai === 0 ? "ok" : ""}">${ai === 0 ? I18N.t("Correct!") : I18N.t("Not quite. It's") + " " + esc(q.a) + "."} <button class="link-btn inline" data-quizreset="${key}">${I18N.t("Try again")}</button></p>` : ""}</div>`; }).join("")}</section>`;
   }
 
   // ── Recap videos (with start times and chapters) ──
@@ -121,9 +128,9 @@
     const chapters = (v.chapters || []).map(c => ({ ...c, sec: toSec(c.at) })).filter(c => c.sec != null).sort((a, b) => a.sec - b.sec);
     const host = (() => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch (e) { return ""; } })();
     return `<li class="vitem"><div class="vhead"><a href="${esc(atTime(u, start))}" target="_blank" rel="noopener">${Art.icon("film")}<span><b>${esc(v.title || "Recap video")}</b>
-        <small>${v.channelUrl ? "" : esc(v.channel || host)}${start ? (v.channelUrl ? "" : " · ") + "starts at " + fmtT(start) : ""}</small>${v.note ? `<small class="vnote">${esc(v.note)}</small>` : ""}</span></a></div>
-      ${v.channelUrl && safeUrl(v.channelUrl) ? `<a class="vchan" href="${esc(v.channelUrl)}" target="_blank" rel="noopener">by ${esc(v.channel || "channel")} ↗</a>` : ""}
-      ${chapters.length ? `<ol class="vchaps">${chapters.map(c => `<li class="vchap"><a class="vcj" href="${esc(atTime(u, c.sec))}" target="_blank" rel="noopener"><b>${fmtT(c.sec)}</b><span>${esc(c.label || "")}</span></a>${c.title && DD.T[c.title] ? `<a class="vct" href="#/title/${c.title}" aria-label="Open ${esc(DD.T[c.title].title)} page">page →</a>` : ""}</li>`).join("")}</ol>` : ""}</li>`;
+        <small>${v.channelUrl ? "" : esc(v.channel || host)}${start ? (v.channelUrl ? "" : " · ") + I18N.t("starts at") + " " + fmtT(start) : ""}</small>${v.note ? `<small class="vnote">${esc(vNote(v.note))}</small>` : ""}</span></a></div>
+      ${v.channelUrl && safeUrl(v.channelUrl) ? `<a class="vchan" href="${esc(v.channelUrl)}" target="_blank" rel="noopener">${I18N.t("by")} ${esc(v.channel || "channel")} ↗</a>` : ""}
+      ${chapters.length ? `<ol class="vchaps">${chapters.map(c => `<li class="vchap"><a class="vcj" href="${esc(atTime(u, c.sec))}" target="_blank" rel="noopener"><b>${fmtT(c.sec)}</b><span>${esc(vLabel(c.label || ""))}</span></a>${c.title && DD.T[c.title] ? `<a class="vct" href="#/title/${c.title}" aria-label="${esc(DD.T[c.title].title)}">${I18N.lang === "he" ? "לעמוד ←" : "page →"}</a>` : ""}</li>`).join("")}</ol>` : ""}</li>`;
   }
   // All "jump to" points (from any curated video) for one title, in order
   function jumpsFor(DD, id) {
@@ -131,12 +138,12 @@
       .map(c => ({ sec: toSec(c.at), time: fmtT(toSec(c.at)), label: c.label, url: atTime(v.url, toSec(c.at)), video: v.title || "Recap video" })));
   }
   function jumpChips(DD, id, cls = "") {
-    return jumpsFor(DD, id).map(j => `<a class="rchip ${cls}" href="${esc(j.url)}" target="_blank" rel="noopener" title="Open “${esc(j.video)}” at ${j.time}">${Art.icon("film")}<span>Recap at <b>${j.time}</b></span></a>`).join("");
+    return jumpsFor(DD, id).map(j => `<a class="rchip ${cls}" href="${esc(j.url)}" target="_blank" rel="noopener" title="${esc(I18N.tf("Open “{v}” at {t}", { v: j.video, t: j.time }))}">${Art.icon("film")}<span>${I18N.t("Recap at")} <b>${j.time}</b></span></a>`).join("");
   }
   function videos(DD, key) {
     const shared = key === "general" ? X.videos.general : (X.videos.byTitle[key] || []);
     const jumps = key === "general" ? [] : allVideos(DD).flatMap(({ v }) => (v.chapters || []).filter(c => c.title === key && toSec(c.at) != null && safeUrl(v.url))
-      .map(c => `<li class="vjump"><a href="${esc(atTime(v.url, toSec(c.at)))}" target="_blank" rel="noopener">${Art.icon("film")}<span><b>Jump to ${fmtT(toSec(c.at))}${c.label ? ": " + esc(c.label) : ""}</b><small>in “${esc(v.title || "Recap video")}”</small></span></a></li>`));
+      .map(c => `<li class="vjump"><a href="${esc(atTime(v.url, toSec(c.at)))}" target="_blank" rel="noopener">${Art.icon("film")}<span><b>${I18N.t("Jump to")} ${fmtT(toSec(c.at))}${c.label ? ": " + esc(vLabel(c.label)) : ""}</b><small>${I18N.t("in")} “${esc(v.title || "Recap video")}”</small></span></a></li>`));
     if (!shared.length && !jumps.length) return "";
     return `<ul class="vlist">${jumps.join("")}${shared.map((v, i) => videoRow(DD, v, key, i, false)).join("")}</ul>`;
   }
@@ -161,8 +168,8 @@
   // ── More page (extras) ──
   function more(DD) {
     return `<div class="home">
-      <h1 class="more-h">More</h1><p class="note">Extras for fans who want to go deeper.</p>
-      <section id="stones"><h2>Infinity Stones trail</h2><p class="note">Background from the first saga: where each Stone was, movie by movie. The Stones were destroyed or returned in Endgame, so they matter less for Doomsday. Tap a step to open that title.</p>${stones(DD)}</section>
+      <h1 class="more-h">${I18N.t("More")}</h1><p class="note">${I18N.t("Extras for fans who want to go deeper.")}</p>
+      <section id="stones"><h2>${I18N.t("Infinity Stones trail")}</h2><p class="note">${I18N.t("Background from the first saga: where each Stone was, movie by movie. The Stones were destroyed or returned in Endgame, so they matter less for Doomsday. Tap a step to open that title.")}</p>${stones(DD)}</section>
     </div>`;
   }
 
@@ -190,5 +197,5 @@
     });
   }
 
-  window.Features = { more, recap, universes, prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm };
+  window.Features = { more, recap, universes, prep, trivia, videos, jumpsFor, jumpChips, bind, PRI, runtime: X.runtime, hm: m => I18N.hm(m) };
 })();

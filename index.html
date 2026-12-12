@@ -22,49 +22,53 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
-  <link rel="stylesheet" href="style.css?v=202612120247">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/hebrew-400.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/hebrew-700.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/rubik@5/hebrew-800.css">
+  <link rel="stylesheet" href="style.css?v=202612121908">
 </head>
 <body>
   <header class="top">
     <div class="brand-row">
-      <a class="brand" href="#/start"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text"><span class="rt">Road to </span><b>Doomsday</b></span></a>
+      <a class="brand" href="#/start"><span class="brand-mark" aria-hidden="true">D</span><span class="brand-text"><span class="rt" data-i18n-keep>Road to </span><b data-i18n>Doomsday</b></span></a>
       <a class="countdown" id="countdown" href="#/title/avengers-doomsday"></a>
+      <div class="langseg" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="he" lang="he">עב</button></div>
       <button class="icon-btn" id="menuBtn" aria-label="Settings">⋯</button>
     </div>
     <nav class="tabs" id="tabs">
-      <a href="#/start" data-tab="start">Quick reminder</a>
-      <a href="#/titles" data-tab="titles">Movies &amp; Shows</a>
-      <a href="#/characters" data-tab="characters">Characters</a>
-      <a href="#/events" data-tab="events">Events</a>
-      <a href="#/more" data-tab="more">More</a>
+      <a href="#/start" data-tab="start" data-i18n>Quick reminder</a>
+      <a href="#/titles" data-tab="titles" data-i18n>Movies &amp; Shows</a>
+      <a href="#/characters" data-tab="characters" data-i18n>Characters</a>
+      <a href="#/events" data-tab="events" data-i18n>Events</a>
+      <a href="#/more" data-tab="more" data-i18n>More</a>
     </nav>
   </header>
   <div class="toolbar" id="toolbar">
       <div class="seg" id="eraSeg">
-        <button data-era="all">All</button>
-        <button data-era="before">Before Endgame</button>
-        <button data-era="after">After Endgame</button>
-        <button data-era="tv">Netflix &amp; TV</button>
-        <button data-era="xmen">X-Men</button>
-        <button data-era="other">Other</button>
+        <button data-era="all" data-i18n>All</button>
+        <button data-era="before" data-i18n>Before Endgame</button>
+        <button data-era="after" data-i18n>After Endgame</button>
+        <button data-era="tv" data-i18n>Netflix &amp; TV</button>
+        <button data-era="xmen" data-i18n>X-Men</button>
+        <button data-era="other" data-i18n>Other</button>
       </div>
       <div class="toolbar-row">
         <div class="seg small" id="orderSeg">
-          <button data-order="release">Release order</button>
-          <button data-order="chrono">Timeline</button>
+          <button data-order="release" data-i18n>Release order</button>
+          <button data-order="chrono" data-i18n>Timeline</button>
         </div>
         <div class="seg small" id="priSeg">
-          <button data-pri="all">All titles</button>
-          <button data-pri="essential">Essential</button>
-          <button data-pri="helpful">Essential + helpful</button>
+          <button data-pri="all" data-i18n>All titles</button>
+          <button data-pri="essential" data-i18n>Essential</button>
+          <button data-pri="helpful" data-i18n>Essential + helpful</button>
         </div>
         <div class="seg small" id="layoutSeg">
-          <button data-layout="list" aria-label="List view">List</button>
-          <button data-layout="grid" aria-label="Grid view">Grid</button>
+          <button data-layout="list" aria-label="List view" data-i18n>List</button>
+          <button data-layout="grid" aria-label="Grid view" data-i18n>Grid</button>
         </div>
       </div>
       <div class="toolbar-row">
-        <input type="search" id="search" placeholder="Search…" autocomplete="off">
+        <input type="search" id="search" placeholder="Search…" data-i18n-ph autocomplete="off">
       </div>
       <div class="progress" id="progress"></div>
   </div>
@@ -73,43 +77,48 @@
 
   <div class="sheet-backdrop" id="sheetBackdrop" hidden></div>
   <aside class="sheet" id="sheet" hidden>
-    <h3>Settings</h3>
+    <h3 data-i18n>Settings</h3>
     <label class="switch-row">
       <input type="checkbox" id="shieldUnseen">
-      <span><b>Hide spoilers for everything I haven't seen</b><br><small>Plots of unseen titles, plus characters and events that involve them, start blurred. Tap any blur to reveal it.</small></span>
+      <span><b data-i18n>Hide spoilers for everything I haven't seen</b><br><small data-i18n>Plots of unseen titles, plus characters and events that involve them, start blurred. Tap any blur to reveal it.</small></span>
     </label>
-    <p class="hint">Tip: on any title, choose <b>🙈 No spoilers</b> to protect just that one, plus later titles that share its characters.</p>
-    <h4>Your data</h4>
-    <p class="hint">Your choices are saved in this browser's local storage. Nothing leaves your device.</p>
+    <p class="hint" data-i18n>Tip: on any title, choose 🙈 No spoilers to protect just that one, plus later titles that share its characters.</p>
+    <h4 data-i18n>Your data</h4>
+    <p class="hint" data-i18n>Your choices are saved in this browser's local storage. Nothing leaves your device.</p>
     <div class="sheet-actions">
-      <button id="exportBtn">Export backup</button>
-      <label class="file-btn">Import file<input type="file" id="importInput" accept="application/json,.json" hidden></label>
-      <button id="pasteBtn">Paste backup</button>
-      <button id="resetBtn" class="danger">Reset all</button>
+      <button id="exportBtn" data-i18n>Export backup</button>
+      <label class="file-btn"><span data-i18n>Import file</span><input type="file" id="importInput" accept="application/json,.json" hidden></label>
+      <button id="pasteBtn" data-i18n>Paste backup</button>
+      <button id="resetBtn" class="danger" data-i18n>Reset all</button>
     </div>
-    <textarea id="pasteBox" hidden placeholder="Paste your backup text here"></textarea>
+    <textarea id="pasteBox" hidden placeholder="Paste your backup text here" data-i18n-ph></textarea>
     <p class="hint" id="sheetMsg" aria-live="polite"></p>
-    <button class="close-sheet" id="closeSheet">Done</button>
+    <button class="close-sheet" id="closeSheet" data-i18n>Done</button>
   </aside>
 
   <footer class="foot">
-    Fan-made guide. Not affiliated with Marvel, Disney or 20th Century Studios. Animated series not included.
-    Add your own pictures with the <code>image</code> field in <code>data/*.js</code>.
+    <span data-i18n>Fan-made guide. Not affiliated with Marvel, Disney or 20th Century Studios.</span>
   </footer>
 
-  <script src="data/titles-mcu.js?v=202612120247"></script>
-  <script src="data/titles-xmen.js?v=202612120247"></script>
-  <script src="data/titles-more.js?v=202612120247"></script>
-  <script src="data/characters.js?v=202612120247"></script>
-  <script src="data/characters-more.js?v=202612120247"></script>
-  <script src="data/events.js?v=202612120247"></script>
-  <script src="data/extras.js?v=202612120247"></script>
-  <script src="data/videos.js?v=202612120247"></script>
-  <script src="art.js?v=202612120247"></script>
-  <script src="features.js?v=202612120247"></script>
-  <script src="connections.js?v=202612120247"></script>
-  <script src="newcomers.js?v=202612120247"></script>
-  <script src="app.js?v=202612120247"></script>
+  <script src="i18n.js?v=202612121908"></script>
+  <script src="data/titles-mcu.js?v=202612121908"></script>
+  <script src="data/titles-xmen.js?v=202612121908"></script>
+  <script src="data/titles-more.js?v=202612121908"></script>
+  <script src="data/characters.js?v=202612121908"></script>
+  <script src="data/characters-more.js?v=202612121908"></script>
+  <script src="data/events.js?v=202612121908"></script>
+  <script src="data/extras.js?v=202612121908"></script>
+  <script src="data/videos.js?v=202612121908"></script>
+  <script src="data/he/titles-mcu.js?v=202612121908"></script>
+  <script src="data/he/titles-more.js?v=202612121908"></script>
+  <script src="data/he/characters.js?v=202612121908"></script>
+  <script src="data/he/events-misc.js?v=202612121908"></script>
+  <script src="data/he/trivia.js?v=202612121908"></script>
+  <script src="art.js?v=202612121908"></script>
+  <script src="features.js?v=202612121908"></script>
+  <script src="connections.js?v=202612121908"></script>
+  <script src="newcomers.js?v=202612121908"></script>
+  <script src="app.js?v=202612121908"></script>
   <!-- Visitor stats (GoatCounter: no cookies). Each tab/page is counted as its own path, e.g. /doomsday/title/thor -->
   <script id="gc-script" data-goatcounter="https://barakkol33.goatcounter.com/count"
           data-goatcounter-settings='{"no_onload": true}'
