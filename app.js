@@ -2,7 +2,7 @@
   "use strict";
   const D = window.MCU;
   const ENDGAME = "2019-04-26";
-  const DOOMSDAY = "2026-12-18";
+  const DOOMSDAY = "2026-12-18", DOOMSDAY_IL = "2026-12-17"; // Israeli release is a day earlier
   const STORE_KEY = "doomsday:v1";
 
   // ── Data prep ──────────────────────────────────────────────
@@ -393,7 +393,7 @@
   };
 
   // ── Countdown ──────────────────────────────────────────────
-  function daysLeft() { return Math.ceil((Date.parse(DOOMSDAY + "T00:00:00") - Date.now()) / 864e5); }
+  function daysLeft() { return Math.ceil((Date.parse((I18N.lang === "he" ? DOOMSDAY_IL : DOOMSDAY) + "T00:00:00") - Date.now()) / 864e5); }
   function daysLeftText() { const d = daysLeft(); return d > 1 ? `${d} days to go` : d === 1 ? "Tomorrow" : d === 0 ? "Out today" : "Now in theaters"; }
   const countdown = () => { document.getElementById("countdown").innerHTML = `<span>${I18N.t("DOOMSDAY")}</span><b>${daysLeft() > 0 ? (I18N.lang === "he" ? daysLeft() + " ימים" : daysLeft() + "d") : I18N.t("NOW")}</b>`; };
   countdown();
