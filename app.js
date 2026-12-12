@@ -173,10 +173,8 @@
     const eras = ["before", "after", "next", "tv", "xmen", "other"].filter(e => list.some(t => t.era === e));
     let html = "";
     const dd = T["avengers-doomsday"];
-    if (!query && (S.era === "all" || S.era === "after")) html += doomHero(dd);
     if (S.order === "chrono") html += `<p class="note">Timeline order is in-universe and approximate. Each section still keeps its own titles.</p>`;
     for (const era of eras) {
-      if (era === "next" && !query) continue; // shown in hero
       const items = list.filter(t => t.era === era);
       html += sectionHead(era) + (S.layout === "grid" ? `<div class="grid">${items.map(titleCard).join("")}</div>` : `<div class="lrows">${items.map(titleListRow).join("")}</div>`);
     }
@@ -295,13 +293,13 @@
   // ── Router & render ────────────────────────────────────────
   const scrollMemo = {};
   let lastRoute = "";
-  function route() { const [, kind = "titles", id] = (location.hash || "#/titles").split("/"); return { kind, id }; }
+  function route() { const [, kind = "home", id] = (location.hash || "#/home").split("/"); return { kind: kind || "home", id }; }
   function render() {
     const { kind, id } = route();
     const key = kind + "/" + (id || "");
     const isList = !id;
     document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", kind === a.dataset.tab || kind + "s" === a.dataset.tab));
-    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep" || kind === "start");
+    document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep" || kind === "start" || kind === "home");
     document.getElementById("toolbar").dataset.kind = kind;
     document.querySelectorAll("#layoutSeg button").forEach(b => b.classList.toggle("on", b.dataset.layout === S.layout));
     document.querySelectorAll("#eraSeg button").forEach(b => b.classList.toggle("on", b.dataset.era === S.era));
@@ -309,7 +307,8 @@
     document.getElementById("progress").innerHTML = progressHtml();
     document.getElementById("shieldUnseen").checked = S.shieldUnseen;
     const v = document.getElementById("view");
-    if (kind === "prep") v.innerHTML = Features.prep(DD);
+    if (kind === "home") v.innerHTML = Features.home(DD);
+    else if (kind === "prep") v.innerHTML = Features.prep(DD);
     else if (kind === "start") v.innerHTML = Newcomers.view(DD);
     else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
@@ -319,7 +318,7 @@
   let lastTracked = "";
   function track() {
     const gc = window.goatcounter; if (!gc || typeof gc.count !== "function") return;
-    const route = (location.hash || "#/titles").replace(/^#\/?/, "") || "titles";
+    const route = (location.hash || "#/home").replace(/^#\/?/, "") || "home";
     if (route === lastTracked) return; lastTracked = route;
     try { gc.count({ path: location.pathname.replace(/\/$/, "") + "/" + route, title: document.title }); } catch (e) { /* stats unavailable */ }
   }

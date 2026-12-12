@@ -434,3 +434,23 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .glinks a { background: var(--panel); border: 1px solid var(--line); border-radius: 99px; padding: 6px 12px; font-size: 13px; color: #c9ccd8; min-height: 32px; display: inline-flex; align-items: center; }
 .glinks a:hover { border-color: #4a5068; color: var(--text); }
 .char-hero .glinks { margin: 8px 0 0; }
+
+/* ── Home ── */
+.home { max-width: 900px; margin: 0 auto; }
+.home section { margin-top: 30px; scroll-margin-top: 110px; }
+.home h2 { font: 30px/1 var(--display); letter-spacing: .04em; margin-bottom: 6px; }
+.hometiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 8px; }
+.hometiles a { display: flex; gap: 12px; align-items: center; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; min-height: 64px; }
+.hometiles a:hover { border-color: #3a4054; }
+.hometiles .icon { width: 28px; height: 28px; flex: none; color: var(--gold); }
+.hometiles b { display: block; font-size: 15px; }
+.hometiles small { color: var(--muted); font-size: 13px; line-height: 1.35; }
+@media (max-width: 640px) {
+  .hometiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hometiles a { flex-direction: column; align-items: flex-start; gap: 6px; padding: 10px 12px; min-height: 0; }
+  .hometiles a:first-child { grid-column: 1 / -1; flex-direction: row; align-items: center; }
+  .hometiles .icon { width: 22px; height: 22px; }
+  .hometiles b { font-size: 14px; }
+  .hometiles small { font-size: 12px; }
+  .doom-hero { padding: 18px; }
+}
