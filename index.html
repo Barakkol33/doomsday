@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/400.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/600.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/800.css">
-  <link rel="stylesheet" href="style.css?v=202612120235">
+  <link rel="stylesheet" href="style.css?v=202612120247">
 </head>
 <body>
   <header class="top">
@@ -25,7 +25,6 @@
       <a href="#/characters" data-tab="characters">Characters</a>
       <a href="#/events" data-tab="events">Events</a>
       <a href="#/more" data-tab="more">More</a>
-      <a href="#/prep" data-tab="prep">Watch plan</a>
     </nav>
   </header>
   <div class="toolbar" id="toolbar">
@@ -41,6 +40,11 @@
         <div class="seg small" id="orderSeg">
           <button data-order="release">Release order</button>
           <button data-order="chrono">Timeline</button>
+        </div>
+        <div class="seg small" id="priSeg">
+          <button data-pri="all">All titles</button>
+          <button data-pri="essential">Essential</button>
+          <button data-pri="helpful">Essential + helpful</button>
         </div>
         <div class="seg small" id="layoutSeg">
           <button data-layout="list" aria-label="List view">List</button>
@@ -81,19 +85,19 @@
     Add your own pictures with the <code>image</code> field in <code>data/*.js</code>.
   </footer>
 
-  <script src="data/titles-mcu.js?v=202612120235"></script>
-  <script src="data/titles-xmen.js?v=202612120235"></script>
-  <script src="data/titles-more.js?v=202612120235"></script>
-  <script src="data/characters.js?v=202612120235"></script>
-  <script src="data/characters-more.js?v=202612120235"></script>
-  <script src="data/events.js?v=202612120235"></script>
-  <script src="data/extras.js?v=202612120235"></script>
-  <script src="data/videos.js?v=202612120235"></script>
-  <script src="art.js?v=202612120235"></script>
-  <script src="features.js?v=202612120235"></script>
-  <script src="connections.js?v=202612120235"></script>
-  <script src="newcomers.js?v=202612120235"></script>
-  <script src="app.js?v=202612120235"></script>
+  <script src="data/titles-mcu.js?v=202612120247"></script>
+  <script src="data/titles-xmen.js?v=202612120247"></script>
+  <script src="data/titles-more.js?v=202612120247"></script>
+  <script src="data/characters.js?v=202612120247"></script>
+  <script src="data/characters-more.js?v=202612120247"></script>
+  <script src="data/events.js?v=202612120247"></script>
+  <script src="data/extras.js?v=202612120247"></script>
+  <script src="data/videos.js?v=202612120247"></script>
+  <script src="art.js?v=202612120247"></script>
+  <script src="features.js?v=202612120247"></script>
+  <script src="connections.js?v=202612120247"></script>
+  <script src="newcomers.js?v=202612120247"></script>
+  <script src="app.js?v=202612120247"></script>
   <!-- Visitor stats (GoatCounter: no cookies). Each tab/page is counted as its own path, e.g. /doomsday/title/thor -->
   <script id="gc-script" data-goatcounter="https://barakkol33.goatcounter.com/count"
           data-goatcounter-settings='{"no_onload": true}'

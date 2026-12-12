@@ -37,7 +37,7 @@
   const PHASE_HUE = { 1: 0, 2: 25, 3: 215, 4: 265, 5: 175, 6: 35 };
 
   // ── State (saved to localStorage) ──────────────────────────
-  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", shieldUnseen: false, revealed: {}, trivia: {}, plan: { hours: 3, helpful: false } };
+  const defaults = { status: {}, era: "all", order: "release", team: "all", layout: "list", pri: "all", shieldUnseen: false, revealed: {}, trivia: {}, plan: { hours: 3, helpful: false } };
   let S = load();
   function load() {
     try { return { ...defaults, ...JSON.parse(localStorage.getItem(STORE_KEY) || "{}"), revealed: {} }; }
@@ -162,7 +162,7 @@
   const sectionHead = era => `<div class="section-head era-${era}"><h2>${ERA_LABEL[era]}</h2><p>${ERA_SUB[era]}</p></div>`;
 
   function progressHtml() {
-    const pool = titles.filter(t => !t.upcoming && eraMatch(t.era));
+    const pool = titles.filter(t => !t.upcoming && eraMatch(t.era) && (route().kind !== "titles" || S.pri === "all" || Features.PRI[t.id] === "essential" || (S.pri === "helpful" && Features.PRI[t.id] === "helpful")));
     const seen = pool.filter(t => isSeen(t.id)).length;
     const pct = pool.length ? Math.round(seen / pool.length * 100) : 0;
     return `<div class="bar"><i style="width:${pct}%"></i></div><span>${seen} / ${pool.length} watched${S.era !== "all" ? " in this section" : ""}</span>`;
@@ -171,10 +171,12 @@
   // ── Views ──────────────────────────────────────────────────
   function viewTitles() {
     const query = q();
-    const list = sortTitles(titles.filter(t => eraMatch(t.era) && (!query || t.title.toLowerCase().includes(query))));
+    const priOk = t => S.pri === "all" || Features.PRI[t.id] === "essential" || (S.pri === "helpful" && Features.PRI[t.id] === "helpful");
+    const list = sortTitles(titles.filter(t => eraMatch(t.era) && priOk(t) && (!query || t.title.toLowerCase().includes(query))));
     const eras = ["before", "after", "next", "tv", "xmen", "other"].filter(e => list.some(t => t.era === e));
     let html = "";
     const dd = T["avengers-doomsday"];
+    if (S.pri !== "all") html += `<p class="note">${S.pri === "essential" ? "Showing the 10 titles that matter most for Doomsday." : "Showing the essential titles plus helpful background."} These picks are this guide's own judgment.</p>`;
     if (S.order === "chrono") html += `<p class="note">Timeline order is in-universe and approximate. Each section still keeps its own titles.</p>`;
     for (const era of eras) {
       const items = list.filter(t => t.era === era);
@@ -296,7 +298,9 @@
   const scrollMemo = {};
   let lastRoute = "";
   // Quick reminder (#/start) is the landing page; old #/home links go there too
-  function route() { let [, kind = "start", id] = (location.hash || "#/start").split("/"); if (!kind || kind === "home") kind = "start"; return { kind, id }; }
+  function route() { let [, kind = "start", id] = (location.hash || "#/start").split("/"); if (!kind || kind === "home") kind = "start";
+    if (kind === "prep") { S.pri = "essential"; save(); history.replaceState(null, "", "#/titles"); kind = "titles"; }
+    return { kind, id }; }
   function render() {
     const { kind, id } = route();
     const key = kind + "/" + (id || "");
@@ -304,6 +308,7 @@
     document.querySelectorAll("#tabs a").forEach(a => a.classList.toggle("on", kind === a.dataset.tab || kind + "s" === a.dataset.tab));
     document.getElementById("toolbar").classList.toggle("detail-mode", !isList || kind === "prep" || kind === "start" || kind === "more");
     document.getElementById("toolbar").dataset.kind = kind;
+    document.querySelectorAll("#priSeg button").forEach(b => b.classList.toggle("on", b.dataset.pri === S.pri));
     document.querySelectorAll("#layoutSeg button").forEach(b => b.classList.toggle("on", b.dataset.layout === S.layout));
     document.querySelectorAll("#eraSeg button").forEach(b => b.classList.toggle("on", b.dataset.era === S.era));
     document.querySelectorAll("#orderSeg button").forEach(b => b.classList.toggle("on", b.dataset.order === S.order));
@@ -311,7 +316,6 @@
     document.getElementById("shieldUnseen").checked = S.shieldUnseen;
     const v = document.getElementById("view");
     if (kind === "more") v.innerHTML = Features.more(DD);
-    else if (kind === "prep") v.innerHTML = Features.prep(DD);
     else if (kind === "start") v.innerHTML = Newcomers.view(DD);
     else v.innerHTML = kind === "title" ? viewTitle(id) : kind === "character" ? viewCharacter(id) : kind === "event" ? viewEvent(id)
       : kind === "characters" ? viewCharacters() : kind === "events" ? viewEvents() : viewTitles();
@@ -343,6 +347,7 @@
       save(); render(); return;
     }
     const era = ev.target.closest("[data-era]"); if (era) { S.era = era.dataset.era; save(); render(); return; }
+    const pr = ev.target.closest("[data-pri]"); if (pr) { S.pri = pr.dataset.pri; save(); if (route().kind !== "titles") location.hash = "#/titles"; else render(); return; }
     const lay = ev.target.closest("[data-layout]"); if (lay) { S.layout = lay.dataset.layout; save(); render(); return; }
     const ord = ev.target.closest("[data-order]"); if (ord) { S.order = ord.dataset.order; save(); render(); return; }
     const team = ev.target.closest("[data-team]"); if (team) { S.team = team.dataset.team; save(); render(); return; }

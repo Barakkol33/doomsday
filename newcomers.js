@@ -105,7 +105,7 @@
           ["deadpool-and-wolverine", "Funny and gory; brings the old X-Men universe into the picture."],
           ["thunderbolts", "Meet the New Avengers, the team that'll be in Doomsday."],
           ["fantastic-four-first-steps", "Meet the Fantastic Four and get the first glimpse of Doom."]])}
-        <p>Want a full schedule that fits your time? Try the <a class="inline-link" href="#/prep">watch plan</a>.</p>
+        <p>Want the full shortlist? <a class="inline-link" href="#/titles" data-pri="essential">See all Essential titles</a>.</p>
       </section>
 
       <section id="n8"><h2>Words you'll hear</h2>
