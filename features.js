@@ -70,7 +70,7 @@
     return `<div class="umap">${X.universes.map(u => {
       let list = u.chars ? u.chars.map(id => DD.C[id]) : DD.D.characters.filter(c => !placed.has(c.id) && cast.has(c.id));
       list = list.filter(Boolean);
-      return `<div class="ucard" style="--h:${u.hue}"><h3>${esc(u.name)}</h3><p>${esc(u.sub)}${u.id === "616" ? (I18N.lang === "he" ? ". מוצגים רק מי שהוכרזו ליום הדין." : ". Showing only those announced for Doomsday.") : ""}</p>
+      return `<div class="ucard" style="--h:${u.hue}"><h3>${esc(u.name)}</h3><p>${esc(u.sub)}${u.id === "616" ? (I18N.lang === "he" ? ". מוצגים רק מי שהוכרזו לעלייתו של ד״ר דום." : ". Showing only those announced for Doomsday.") : ""}</p>
         <div class="chips">${list.map(c => `<a class="chip ${cast.has(c.id) ? "cast" : ""}" href="#/character/${c.id}" title="${esc((HE().universeNotes || {})[c.id] || X.universeNotes[c.id] || "")}">${DD.avatar(c, "xs")}<span>${esc(c.name)}</span>${cast.has(c.id) ? `<i>${I18N.t("Doomsday")}</i>` : ""}</a>`).join("")}</div></div>`; }).join("")}</div>`;
   }
 

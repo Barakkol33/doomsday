@@ -521,3 +521,8 @@ html[lang="he"] .countdown span, html[lang="he"] .poster-tag, html[lang="he"] .k
 [dir="rtl"] .stamp.sm { transform: translate(50%, -50%) rotate(12deg); }
 /* Keep numbers, timestamps and English names readable inside Hebrew text */
 [dir="rtl"] .vcj b, [dir="rtl"] .rchip b, [dir="rtl"] .countdown b { unicode-bidi: isolate; direction: ltr; }
+
+html[lang="he"] .countdown span { display: none; }
+html[lang="he"] .brand-text { font-size: 21px; }
+@media (max-width: 700px) { html[lang="he"] .brand-text { font-size: 19px; } html[lang="he"] .brand-row { gap: 8px; } html[lang="he"] .brand { gap: 7px; } }
+@media (min-width: 380px) { html[lang="he"] .brand-text .rt { display: inline; } }

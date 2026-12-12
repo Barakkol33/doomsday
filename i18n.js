@@ -29,8 +29,8 @@
     // Sections
     "Before & including Endgame": "לפני סוף המשחק (כולל)", "After Endgame": "אחרי סוף המשחק", "Coming next": "בקרוב",
     "X-Men (Fox films & shows)": "אקס-מן (סרטים וסדרות של פוקס)", "Marvel TV: Netflix, ABC & more": "הטלוויזיה של מארוול: נטפליקס, ABC ועוד", "Other Marvel movies": "סרטי מארוול אחרים",
-    "The Infinity Saga · 2008–2019": "סאגת האינסוף · 2008–2019", "The Multiverse Saga · 2019–2026": "סאגת המולטיוורס · 2019–2026", "December 18, 2026": "18 בדצמבר 2026",
-    "20th Century Fox · 2000–2020, plus the X-Men '97 cartoon · its heroes return in Doomsday": "20th Century Fox · 2000–2020, ועוד הסדרה המצוירת אקס-מן 97 · הגיבורים שלה חוזרים ביום הדין",
+    "The Infinity Saga · 2008–2019": "סאגת האינסוף · 2008–2019", "The Multiverse Saga · 2019–2026": "סאגת המולטיוורס · 2019–2026", "December 18, 2026": "17 בדצמבר 2026 (בישראל)",
+    "20th Century Fox · 2000–2020, plus the X-Men '97 cartoon · its heroes return in Doomsday": "20th Century Fox · 2000–2020, ועוד הסדרה המצוירת אקס-מן 97 · הגיבורים שלה חוזרים בעלייתו של ד״ר דום",
     "2013–2020 · Daredevil, Jessica Jones, the Punisher and friends · now part of the MCU's story": "2013–2020 · דרדוויל, ג'סיקה ג'ונס, המעניש וחברים · עכשיו חלק מהסיפור של ה-MCU",
     "Sony & Fox · earlier Spider-Men, Venom, Blade, Elektra and more · some crossed into the MCU": "סוני ופוקס · ספיידרמנים קודמים, ונום, בלייד, אלקטרה ועוד · חלקם עברו ל-MCU",
     "Avengers": "הנוקמים", "Guardians": "השומרים", "Street level": "גיבורי רחוב", "Cosmic": "קוסמי", "Mystic": "מיסטי", "Multiverse": "מולטיוורס", "X-Men & Fox": "אקס-מן ופוקס", "Villains": "נבלים",
@@ -40,7 +40,7 @@
     "Not seen": "לא ראיתי", "✓ Seen": "✓ ראיתי", "🙈 No spoilers": "🙈 בלי ספוילרים", "WATCHED": "נצפה", "CAUGHT UP": "מעודכן", "set": "מתרחש",
     "Search on Google ↗": "חיפוש בגוגל ↗", "Google Images ↗": "תמונות בגוגל ↗", "Helpful": "מומלץ",
     "watched": "נצפו", "in this section": "בחלק הזה", "seen": "נצפו",
-    "Showing the 10 titles that matter most for Doomsday.": "מוצגים 10 הכותרים החשובים ביותר ליום הדין.",
+    "Showing the 10 titles that matter most for Doomsday.": "מוצגים 10 הכותרים החשובים ביותר לעלייתו של ד״ר דום.",
     "Showing the essential titles plus helpful background.": "מוצגים כותרי החובה ועוד רקע מומלץ.",
     "These picks are this guide's own judgment.": "הבחירות האלה הן שיקול הדעת של המדריך.",
     "Timeline order is in-universe and approximate. Each section still keeps its own titles.": "סדר ציר הזמן הוא בתוך העולם הבדיוני ומשוער. כל חלק עדיין שומר על הכותרים שלו.",
@@ -54,7 +54,7 @@
     "None listed.": "לא רשום.", "Key events": "אירועים מרכזיים", "What happened": "מה קרה", "Why it matters": "למה זה חשוב",
     "Where it happens": "איפה זה קורה", "Who's involved": "מי מעורב", "Nothing matches.": "אין תוצאות.", "Not found.": "לא נמצא.", "Back to the list": "חזרה לרשימה",
     "Hidden: spoilers for": "מוסתר: ספוילרים ל", "Tap to reveal": "לחצו כדי לחשוף",
-    "DOOMSDAY": "יום הדין", "Road to": "הדרך ל", "NOW": "עכשיו", "d": "י׳",
+    "DOOMSDAY": "ד״ר דום", "Road to": "הדרך ל", "NOW": "עכשיו", "d": "י׳",
     // Features
     "Trivia": "טריוויה", "Correct!": "נכון!", "Not quite. It's": "לא בדיוק. התשובה היא", "Try again": "נסו שוב",
     "Mark this as seen to unlock {n} question(s).": "סמנו שראיתם כדי לפתוח {n} שאלות.",
@@ -62,8 +62,8 @@
     "Open “{v}” at {t}": "פתיחת “{v}” ב-{t}",
     "Extras for fans who want to go deeper.": "תוספות למעריצים שרוצים להעמיק.", "Infinity Stones trail": "המסלול של אבני האינסוף",
     "Background from the first saga: where each Stone was, movie by movie. The Stones were destroyed or returned in Endgame, so they matter less for Doomsday. Tap a step to open that title.":
-      "רקע מהסאגה הראשונה: איפה הייתה כל אבן, סרט אחרי סרט. האבנים הושמדו או הוחזרו בסוף המשחק, אז הן פחות חשובות ליום הדין. לחצו על שלב כדי לפתוח את הכותר.",
-    "Endgame:": "סוף המשחק:", "Doomsday": "יום הדין",
+      "רקע מהסאגה הראשונה: איפה הייתה כל אבן, סרט אחרי סרט. האבנים הושמדו או הוחזרו בסוף המשחק, אז הן פחות חשובות לעלייתו של ד״ר דום. לחצו על שלב כדי לפתוח את הכותר.",
+    "Endgame:": "סוף המשחק:", "Doomsday": "עלייתו של ד״ר דום",
     // Connections
     "Connections": "קשרים", "Connected movies & shows": "סרטים וסדרות מחוברים", "shared": "משותפים", "Together in:": "יחד ב:", "Shared characters:": "דמויות משותפות:",
     "Show {n} more": "הצגת עוד {n}",
@@ -93,7 +93,9 @@
       const h = (H.universes || {})[u.id]; u.name = lang === "he" && h ? h.name : u._en.name; u.sub = lang === "he" && h ? h.sub : u._en.sub; });
     // Static page text
     document.documentElement.lang = lang; document.documentElement.dir = lang === "he" ? "rtl" : "ltr";
-    document.querySelectorAll("[data-i18n]").forEach(el => { if (!el.dataset.en) el.dataset.en = el.textContent.trim(); el.textContent = t(el.dataset.en); });
+    document.querySelectorAll("[data-i18n]").forEach(el => { if (!el.dataset.en) el.dataset.en = el.textContent.trim(); el.textContent = lang === "he" && el.dataset.he ? el.dataset.he : t(el.dataset.en); });
+    if (!document.documentElement.dataset.enTitle) document.documentElement.dataset.enTitle = document.title;
+    document.title = lang === "he" ? "בדרך לד״ר דום · מדריך לכל סרטי מארוול" : document.documentElement.dataset.enTitle;
     document.querySelectorAll("[data-i18n-ph]").forEach(el => { if (!el.dataset.enPh) el.dataset.enPh = el.placeholder; el.placeholder = t(el.dataset.enPh); });
     document.querySelectorAll("[data-lang]").forEach(b => b.classList.toggle("on", b.dataset.lang === lang));
   }
