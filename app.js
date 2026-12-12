@@ -135,13 +135,15 @@
     return `<div class="glinks"><a href="https://www.google.com/search?q=${e}" target="_blank" rel="noopener">Search on Google ↗</a><a href="https://www.google.com/search?tbm=isch&q=${e}" target="_blank" rel="noopener">Google Images ↗</a></div>`;
   }
   function titleQuery(t) { return `${t.title} ${year(t.release)} ${t.type === "movie" ? "movie" : t.type === "special" ? "Marvel special" : "TV series"}`; }
+  // Simple searches: "MCU <name>" (or "X-Men movie <name>"); the actor is added only where several film versions share a name
+  const NEEDS_ACTOR = new Set(["tobey", "andrew", "jean", "jeanfox", "peter"]);
   function charQuery(c) {
-    const actor = c.actor.split(/[/(]/)[0].replace(/→.*/, "").trim();
-    const name = c.name.replace(/\s*\(.*?\)/g, "");
-    const who = c.alias && !/^(the |“)/i.test(c.alias) && c.alias.length < 30 ? `${name} ${c.alias}` : name;
-    if (FOX.has(c.team) && c.id !== "jean") return `${who} X-Men movie ${actor}`;
-    if (c.team === "multiverse" && ["tobey", "andrew", "venom", "blade"].includes(c.id)) return `${who} ${actor} movie`;
-    return `MCU ${who} ${actor}`;
+    const name = c.name.replace(/\s*\(.*?\)/g, "").replace(/ & .*/, "");
+    const actor = NEEDS_ACTOR.has(c.id) ? " " + c.actor.split(/[/(]/)[0].trim() : "";
+    if (c.id === "venom") return "Venom Eddie Brock movie";
+    if (["tobey", "andrew", "blade"].includes(c.id)) return `${name}${actor} movie`;
+    if (c.team === "xmen" && c.id !== "jean") return `X-Men movie ${name}${actor}`;
+    return `MCU ${name}${actor}`;
   }
   function priBadge(t) { const p = Features.PRI[t.id]; return p ? `<span class="pri ${p}">${p === "essential" ? "Essential" : "Helpful"}</span>` : ""; }
   function titleListRow(t) {
