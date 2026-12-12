@@ -28,7 +28,7 @@
       <p class="lede">You don't need to watch 70 movies and shows to enjoy <b>Avengers: Doomsday</b>. Here's what's going on, in plain words.</p>
       <p class="warn">Heads up: this guide gives away the big twists. That's the point.</p>
 
-      <nav class="ntoc">${["The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Watch these", "Words you'll hear", "Universe map"].map((h, i) => `<a href="#n${i}">${h}</a>`).join("")}</nav>
+      <nav class="ntoc">${["The short version", "The heroes", "The big villain", "Five years later", "The multiverse", "Other worlds", "Doctor Doom", "Universe map", "Watch these", "Words you'll hear", "Recap video"].map((h, i) => `<a href="#${["n0", "n1", "n2", "n3", "n4", "n5", "n6", "n9", "n7", "n8", "n10"][i]}">${h}</a>`).join("")}</nav>
 
       <section id="n0"><h2>The short version</h2>
         <p>Since 2008, Marvel has made movies and TV shows that all happen in <b>one shared world</b>. Heroes from one movie show up in another, and events in one story change all the others. It's like a giant TV series where each film is an episode.</p>
@@ -96,6 +96,8 @@
         <p>The twist that has fans buzzing: Doom is played by <b>Robert Downey Jr.</b>, the same actor who played Iron Man. Whether there's a story reason for that is one of Doomsday's big mysteries.</p>
       </section>
 
+      <section id="n9"><h2>Universe map</h2><p>Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${Features.universes(DD)}</section>
+
       <section id="n7"><h2>Only have time for a few? Watch these</h2>
         <p>If you can only watch five things before Doomsday, these give you the most of what you need:</p>
         ${titles(DD, [["avengers-endgame", "The end of the first saga. Huge, emotional, and the reason everything after matters."],
@@ -104,7 +106,6 @@
           ["thunderbolts", "Meet the New Avengers, the team that'll be in Doomsday."],
           ["fantastic-four-first-steps", "Meet the Fantastic Four and get the first glimpse of Doom."]])}
         <p>Want a full schedule that fits your time? Try the <a class="inline-link" href="#/prep">watch plan</a>.</p>
-        ${Features.videos(DD, "general") ? `<h3>Prefer to watch a recap?</h3>${Features.videos(DD, "general")}` : ""}
       </section>
 
       <section id="n8"><h2>Words you'll hear</h2>
@@ -122,7 +123,7 @@
         </div>
       </section>
 
-      <section id="n9"><h2>Universe map</h2><p>Doomsday brings these worlds together. Highlighted characters are announced for the film.</p>${Features.universes(DD)}</section>
+      <section id="n10">${Features.videos(DD, "general") ? `<h2>Prefer to watch a recap?</h2>${Features.videos(DD, "general")}` : ""}</section>
     </article>`;
   }
 
