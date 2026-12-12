@@ -238,7 +238,7 @@
     const seen = w.filter(t => isSeen(t.id)).length;
     const done = w.length && seen === w.length;
     return `<a class="card ccard ${done ? "done" : ""}" href="#/character/${c.id}">
-      ${avatar(c, "lg")}${done ? `<span class="stamp sm">DONE</span>` : ""}
+      ${avatar(c, "lg")}${done ? `<span class="stamp sm">CAUGHT UP</span>` : ""}
       <div><h3>${esc(c.name)}</h3><p class="alias">${esc(c.alias)}</p><p class="actor">${esc(c.actor)}</p>
       <div class="mini-bar"><i style="width:${w.length ? seen / w.length * 100 : 0}%"></i></div><small>${seen}/${w.length} seen</small></div></a>`;
   }
