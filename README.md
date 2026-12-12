@@ -14,7 +14,7 @@ A fan-made field guide to the MCU (plus the Fox X-Men films) for catching up bef
 - **Connections:** every character and title page shows a small map of its strongest links (who shares the most titles, or which titles share the most characters), with a list explaining why.
 - **Quick reminder (landing page):** the saga in 13 event cards, a plain-language catch-up, a glossary and the universe map.
 - **More:** extras, like the Infinity Stones trail.
-- **Doomsday prep:** readiness score, what to watch, and a day-by-day watch plan.
+- **Watch plan:** readiness score, what to watch, and a day-by-day watch plan.
 - **Trivia** on each title, unlocked once you mark it seen.
 - **Saved locally:** choices are kept in your browser's localStorage. Export/import a JSON backup from Settings (⋯).
 

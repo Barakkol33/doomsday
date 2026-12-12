@@ -1,4 +1,4 @@
-// Doomsday Prep features: readiness, watch plan, recap cards, universe map, stones trail,
+// Watch plan page features: readiness, watch plan, recap cards, universe map, stones trail,
 // trivia and recap videos. Uses the helpers app.js exposes as window.DD.
 (() => {
   "use strict";
