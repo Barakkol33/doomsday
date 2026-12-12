@@ -473,3 +473,5 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .toolbar-row { flex-wrap: wrap; }
 .toolbar-row input[type=search] { flex: 1 1 160px; }
 .stamp.sm { font-size: 15px; letter-spacing: .08em; white-space: nowrap; }
+
+.toolbar[data-kind="characters"] #priSeg, .toolbar[data-kind="events"] #priSeg { display: none; }
