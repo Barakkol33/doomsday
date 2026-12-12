@@ -81,7 +81,7 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .st-btn.on { background: #133524; border-color: #2b7a51; color: var(--green); }
 .st-btn.ns.on { background: #241a40; border-color: #6b4fd8; color: var(--ns); }
 
-/* Watched = darker, "done" feeling */
+/* Watched / caught up = darker */
 .tcard.seen, .ccard.done, .trow.seen { opacity: .55; filter: grayscale(.65) brightness(.75); }
 .tcard.seen:hover, .ccard.done:hover, .trow.seen:hover { opacity: .85; filter: grayscale(.3); }
 .stamp { position: absolute; top: 34%; left: 50%; transform: translate(-50%, -50%) rotate(-12deg); z-index: 2; font: 26px/1 var(--display); letter-spacing: .12em; color: var(--green);
@@ -472,3 +472,4 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .seg button { flex: 1 1 auto; }
 .toolbar-row { flex-wrap: wrap; }
 .toolbar-row input[type=search] { flex: 1 1 160px; }
+.stamp.sm { font-size: 15px; letter-spacing: .08em; white-space: nowrap; }
