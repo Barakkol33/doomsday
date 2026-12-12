@@ -464,3 +464,11 @@ main { max-width: 1200px; margin: 0 auto; padding: 14px 16px 40px; }
 .ncard.e i { color: #b7a9ff; }
 .ntoc { flex-wrap: wrap; overflow-x: visible; }
 .ntoc a { padding: 6px 11px; }
+
+/* ── No horizontal scrolling anywhere: every chip/tab row wraps ── */
+.tabs, .seg, .filter-chips, .prep-nav, .ntoc { flex-wrap: wrap; overflow-x: visible; }
+.tabs { row-gap: 0; }
+.tabs a { padding: 8px 10px; }
+.seg button { flex: 1 1 auto; }
+.toolbar-row { flex-wrap: wrap; }
+.toolbar-row input[type=search] { flex: 1 1 160px; }
